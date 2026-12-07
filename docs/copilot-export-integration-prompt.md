@@ -98,7 +98,7 @@ Produce a **dependency table first** (identifier, exists in target yes/no, same 
 
 ### 6. Acceptance tests (run them yourself in the browser, headless is fine, and report results)
 
-Use any demo data the target ships with, or `demo/harbour-cycles-demo.csv` from the source repo.
+Use any demo data the target ships with, or `demo/van-dijk-installatietechniek-demo.csv` (the default demo) or `demo/harbour-cycles-demo.csv` from the source repo.
 
 1. Page loads with **zero console errors/warnings** introduced by the port.
 2. `E` opens the export modal; `B` opens it with one diagram per process; `Esc` closes it; background shortcuts are inert while it is open.
