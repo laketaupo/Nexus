@@ -3416,6 +3416,8 @@
     }
     // Event rows get the L1 to L3 (and codes) of the process they belong to
     // when those are empty, and their own BPMN_event under one spelling.
+    // Rows with an unrecognised BPMN_event value, and events without a process
+    // to join, are ignored silently (dropped, no message).
     function bpmnPlaceRows(rows) {
       if (!rows.some(r => bpmnRaw(r))) return rows;
       const filled = r => ['L1', 'L2', 'L3'].some(c => r[c] != null && String(r[c]).trim());
@@ -3423,29 +3425,25 @@
         for (let j = i + dir; j >= 0 && j < rows.length; j += dir) if (!bpmnRaw(rows[j]) && filled(rows[j])) return rows[j];
         return null;
       };
-      return rows.map((r, i) => {
-        const ev = bpmnRaw(r);
-        if (!ev) return r;
-        const out = Object.assign({}, r, { BPMN_event: ev });
-        if (!String(out.L4 == null ? '' : out.L4).trim()) out.L4 = ev.replace(/_/g, ' ');
-        if (filled(r)) return out;
-        const src = bpmnKey(ev).startsWith('start') ? (find(i, 1) || find(i, -1)) : (find(i, -1) || find(i, 1));
-        if (src) ['L1', 'L1_code', 'L2', 'L2_code', 'L3', 'L3_code'].forEach(c => { out[c] = src[c]; });
-        return out;
-      });
-    }
-    // Problems with BPMN_event values, for the import preview
-    function bpmnWarnings(rows) {
-      const warn = [];
-      const placed = bpmnPlaceRows(rows);
+      const out = [];
       rows.forEach((r, i) => {
         const ev = bpmnRaw(r);
-        if (!ev) return;
-        const where = 'Row ' + (i + 2) + (r.L4 ? ' ("' + String(r.L4).trim() + '")' : '');
-        if (!BPMN_EVENTS[bpmnKey(ev)]) warn.push(where + ': "' + ev + '" is not a known BPMN event (drawn as a normal step)');
-        if (!String(placed[i].L1 == null ? '' : placed[i].L1).trim()) warn.push(where + ': no process found for this event (skipped)');
+        if (!ev) { out.push(r); return; }
+        if (!BPMN_EVENTS[bpmnKey(ev)]) return;
+        const o = Object.assign({}, r, { BPMN_event: ev });
+        if (!String(o.L4 == null ? '' : o.L4).trim()) o.L4 = ev.replace(/_/g, ' ');
+        if (!filled(r)) {
+          const src = bpmnKey(ev).startsWith('start') ? (find(i, 1) || find(i, -1)) : (find(i, -1) || find(i, 1));
+          if (!src) return;
+          ['L1', 'L1_code', 'L2', 'L2_code', 'L3', 'L3_code'].forEach(c => { o[c] = src[c]; });
+        }
+        out.push(o);
       });
-      return warn;
+      return out;
+    }
+    // Number of recognised BPMN events among the rows (for the import preview)
+    function bpmnCount(rows) {
+      return rows.filter(r => { const v = bpmnRaw(r); return v && BPMN_EVENTS[bpmnKey(v)]; }).length;
     }
 
     function buildTree(rows) {
@@ -11954,14 +11952,7 @@
           }
         } catch (_) { /* the preview still works without the check */ }
         try {
-          const bw = bpmnWarnings(rows);
-          const nEv = rows.filter(r => bpmnRaw(r)).length;
-          if (bw.length) {
-            flowNote += '<div class="imp-flow-warn"><strong>BPMN_event: ' + bw.length + ' issue' + (bw.length > 1 ? 's' : '') +
-              '</strong><ul>' +
-              bw.slice(0, 8).map(w => '<li>' + impEsc(w) + '</li>').join('') +
-              (bw.length > 8 ? '<li>+ ' + (bw.length - 8) + ' more</li>' : '') + '</ul></div>';
-          }
+          const nEv = bpmnCount(rows);
           if (nEv) flowNote = ' · <strong>' + nEv + '</strong> BPMN event' + (nEv > 1 ? 's' : '') + flowNote;
         } catch (_) { /* idem */ }
         impPreviewMeta.innerHTML =
