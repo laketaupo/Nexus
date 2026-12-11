@@ -3244,32 +3244,40 @@
 7;Facturatie;7.3;3. Debiteurenbeheer;Geld snel binnen;7.3.1;Betalingen bewaken;7.3.1.3;Aanmaning en incasso;Directie;Procesmanager;Administratie;Weekly;Day;3;3;Administratie;Directie;;Projectleider;Directie;Administratie;Herinnering;Incassodossier;Incassobureau;Human activity;Afgeboekte vorderingen;Minder dan 0,5% van de omzet;Boekhoudpakket;Incasso;Dossier voor het incassobureau.;Projecten, service en contracten juist en op tijd factureren en betalingen bewaken.;Betalingen verwerken en achterstanden opvolgen.;Van openstaande factuur tot betaling.;Stuur een aanmaning en draag het dossier na akkoord van de directie over.;1086;;1087
 7;Facturatie;7.3;3. Debiteurenbeheer;Geld snel binnen;7.3.1;Betalingen bewaken;7.3.1.4;Factuur afsluiten;Directie;Procesmanager;Administratie;Weekly;Day;3;3;Administratie;Directie;;;Projectleider;Administratie;Afgeletterde facturen;Gesloten factuur;Directie;System activity;Openstaande posten;Geen posten ouder dan 60 dagen;Boekhoudpakket;Openstaande posten;Overzicht per debiteur.;Projecten, service en contracten juist en op tijd factureren en betalingen bewaken.;Betalingen verwerken en achterstanden opvolgen.;Van openstaande factuur tot betaling.;Sluit de factuur af in het debiteurenoverzicht.;1087;;
 </script>
-  <script type="text/plain" id="pfDemoHarbour">L1_code;L1;L2_code;L2;L2_goal;L3_code;L3;L4_code;L4;BPO;BPE;SME;Frequency;Time_UoM;Start;End;R;A;S;C;I;Supplier;Input;Output;Customer;Type;KPI;Goal;Tool;Tool_function;Tool_desc;L1_Desc;L2_Desc;L3_Desc;L4_Desc;ID;Previous;Next
-1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.1;Close the previous period;1.1.1.1;Load sales and shipment actuals;S&OP Manager;Business Process Engineer;Data Analyst;Monthly;Week;1;1;Demand Planner;S&OP Manager;Data Analyst;;Sales Manager;ERP;"Sales orders; Shipments";Actuals dataset;Demand Planner;System activity;Data load on time;Actuals available on day 1;Planning platform;Data integration;Automated nightly import from ERP into the planning platform.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Lock last month's actuals.;Import last month's orders, shipments and returns from ERP.;101;;
-1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.1;Close the previous period;1.1.1.2;Validate data quality;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;1;1;Data Analyst;S&OP Manager;Demand Planner;IT Support;;Planning platform;"Actuals dataset; Master data";"Validated dataset; Data issue log";"Demand Planner; Supply Planner";Human activity;% records without errors;Fewer than 1% data issues;BI dashboard;Data quality report;Dashboard showing missing and outlier records.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Lock last month's actuals.;Check actuals and master data for gaps and outliers.;102;;
-1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.2;Refresh master data;1.1.2.1;Update product portfolio;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;1;1;Product Manager;S&OP Manager;Demand Planner;Marketing;Supply Planner;Product management;Launch and phase-out list;Updated product portfolio;"Demand Planner; Supply Planner";Human activity;Portfolio changes processed;No forecasts on obsolete items;Planning platform;Item maintenance;Maintain item status and lifecycle dates.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Keep products, routings and lead times current.;Add new models, phase out discontinued ones.;103;;
-1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.2;Refresh master data;1.1.2.2;Update lead times and capacities;S&OP Manager;Business Process Engineer;Procurement;Monthly;Week;1;2;Supply Planner;Supply Chain Director;Procurement;Production Manager;;"Procurement; Production";"Supplier confirmations; Line rates";"Updated lead times; Capacity profile";Supply Planner;Human activity;Lead time accuracy;Lead times within 10% of actuals;Planning platform;Resource maintenance;Maintain capacities per assembly line.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Keep products, routings and lead times current.;Refresh supplier lead times and line capacities.;104;;
-1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.1;Generate baseline forecast;1.2.1.1;Run statistical forecast;S&OP Manager;Business Process Engineer;Data Analyst;Monthly;Week;2;2;Demand Planner;S&OP Manager;Data Analyst;;Sales Manager;Planning platform;Validated dataset;Baseline forecast;Demand Planner;System activity;Forecast accuracy (MAPE);MAPE below 25% at model level;Planning platform;Statistical forecasting;Best-fit model selection with seasonality for spring peak.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Statistical forecast per model and channel.;Generate an 18-month baseline per model and sales channel.;105;;
-1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.1;Generate baseline forecast;1.2.1.2;Review forecast exceptions;S&OP Manager;Business Process Engineer;Data Analyst;Monthly;Week;2;2;Demand Planner;S&OP Manager;Data Analyst;Sales Manager;;Planning platform;"Baseline forecast; Exception list";Reviewed baseline forecast;Sales Manager;Human activity;Bias;Bias within ±5%;BI dashboard;Exception report;Ranks models by forecast error and bias.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Statistical forecast per model and channel.;Investigate models with high error or bias.;106;;
-1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.2;Enrich with market intelligence;1.2.2.1;Collect sales input;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;2;2;Sales Manager;Commercial Director;Demand Planner;Key Account Manager;;Sales;"Reviewed baseline forecast; Promotion calendar";Sales input;Demand Planner;Human activity;Input submitted on time;All regions submit before week 2;Spreadsheet;Input template;Structured template per region.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Add commercial knowledge the data cannot see.;Capture dealer promotions, tenders and key account changes.;107;;
-1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.2;Enrich with market intelligence;1.2.2.2;Add marketing events;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;2;2;Marketing Manager;Commercial Director;Demand Planner;Product Manager;;Marketing;Campaign plan;Event uplift;Demand Planner;Human activity;Uplift accuracy;Event uplift within 20%;Planning platform;Event planning;Overlay campaign uplift on the baseline.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Add commercial knowledge the data cannot see.;Include launches, campaigns and trade fairs.;108;;
-1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.2;Enrich with market intelligence;1.2.2.3;Consolidate demand plan;S&OP Manager;Business Process Engineer;"Sales Manager; Marketing Manager";Monthly;Week;2;3;Demand Planner;S&OP Manager;;"Sales Manager; Marketing Manager";Supply Planner;"Sales; Marketing";"Reviewed baseline forecast; Sales input; Event uplift";Consensus demand plan (draft);Demand review meeting;Human activity;Forecast value add;Consensus beats baseline accuracy;Planning platform;Consensus forecasting;Layered forecast with audit trail per contributor.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Add commercial knowledge the data cannot see.;Merge baseline, sales and marketing input into one plan.;109;"107; 108";
-1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.3;Hold demand review;1.2.3.1;Demand review meeting;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;3;3;S&OP Manager;Commercial Director;Demand Planner;"Sales Manager; Marketing Manager; Finance Controller";Supply Planner;Demand Planner;Consensus demand plan (draft);Approved demand plan;Supply Planner;Meeting;Decisions documented;Demand plan approved in week 3;N/A;;;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Agree the unconstrained demand plan.;Challenge assumptions and agree the demand plan.;110;;
-1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.1;Plan supply;1.3.1.1;Run supply plan;S&OP Manager;Business Process Engineer;Production Manager;Monthly;Week;3;3;Supply Planner;Supply Chain Director;;Production Manager;Procurement;Demand Planner;"Approved demand plan; Capacity profile; Updated lead times";Constrained supply plan;Supply Planner;System activity;Plan run on time;Plan available within 1 day;Planning platform;Supply optimisation;Constraint-based planning across lines and suppliers.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Translate demand into a feasible supply plan.;Calculate assembly, frame and battery requirements against constraints.;111;;
-1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.1;Plan supply;1.3.1.2;Analyse capacity bottlenecks;S&OP Manager;Business Process Engineer;Production Manager;Monthly;Week;3;3;Supply Planner;Supply Chain Director;Production Manager;Procurement;;Planning platform;Constrained supply plan;Bottleneck overview;Supply review meeting;Human activity;Capacity utilisation;No line above 95% for more than 2 weeks;BI dashboard;Capacity heatmap;Utilisation per line per week.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Translate demand into a feasible supply plan.;Identify overloaded lines and critical components.;112;;
-1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.1;Plan supply;1.3.1.3;Align critical components;S&OP Manager;Business Process Engineer;Supply Planner;Monthly;Week;3;4;Procurement;Supply Chain Director;Supply Planner;Supplier;;Supplier;"Bottleneck overview; Component requirements";Supplier commitments;Supply Planner;Human activity;Supplier confirmation rate;95% of critical volume confirmed;Supplier portal;Collaboration;Share forecasts and collect confirmations.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Translate demand into a feasible supply plan.;Confirm battery and motor availability with suppliers.;113;;
-1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.2;Hold supply review;1.3.2.1;Supply review meeting;S&OP Manager;Business Process Engineer;Production Manager;Monthly;Week;4;4;Supply Planner;Supply Chain Director;Production Manager;"Procurement; Finance Controller";S&OP Manager;Supply Planner;"Constrained supply plan; Supplier commitments";"Approved supply plan; Gap list";S&OP Manager;Meeting;Gaps with owner;Every gap has an owner and option;N/A;;;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Agree the supply plan and open constraints.;Agree the supply plan and escalate unresolved gaps.;114;;
-1;S&OP;1.4;4. Integrated reconciliation;Translate gaps into decisions with financial impact;1.4.1;Build scenarios;1.4.1.1;Create gap-closing scenarios;S&OP Manager;Business Process Engineer;"Supply Planner; Demand Planner";Monthly;Week;4;4;S&OP Manager;Supply Chain Director;"Supply Planner; Demand Planner";Finance Controller;;S&OP Manager;"Gap list; Approved demand plan; Approved supply plan";Scenario set;Finance Controller;Human activity;Scenarios per gap;At least 2 options per major gap;Planning platform;Scenario planning;Copy the plan into scenarios and compare side by side.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Compare demand and supply scenarios in volume and euros and prepare decisions.;Quantify the options to close the gaps.;Model options such as overtime, extra supplier or allocation.;115;;
-1;S&OP;1.4;4. Integrated reconciliation;Translate gaps into decisions with financial impact;1.4.1;Build scenarios;1.4.1.2;Assess financial impact;S&OP Manager;Business Process Engineer;S&OP Manager;Monthly;Week;4;4;Finance Controller;CFO;S&OP Manager;;Commercial Director;S&OP Manager;Scenario set;Scenario financials;Executive S&OP meeting;Human activity;Plan-to-budget gap;Gap explained per scenario;BI dashboard;Financial bridge;Volume-to-value bridge per scenario.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Compare demand and supply scenarios in volume and euros and prepare decisions.;Quantify the options to close the gaps.;Value each scenario in revenue, margin and working capital.;116;;
-1;S&OP;1.5;5. Executive S&OP;Take and communicate decisions;1.5.1;Decide and release;1.5.1.1;Executive S&OP meeting;S&OP Manager;Business Process Engineer;Finance Controller;Monthly;Week;4;4;S&OP Manager;CEO;Finance Controller;"Commercial Director; Supply Chain Director; CFO";All planners;S&OP Manager;"Scenario set; Scenario financials";"Decisions; Released S&OP plan";"Planners; Operations";Meeting;Decisions taken on time;All open decisions closed;N/A;;;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Leadership decides on the open trade-offs and the plan is released.;Leadership decision and plan release.;Decide on scenarios and confirm the plan.;117;;
-1;S&OP;1.5;5. Executive S&OP;Take and communicate decisions;1.5.1;Decide and release;1.5.1.2;Release plan and communicate;S&OP Manager;Business Process Engineer;"Demand Planner; Supply Planner";Monthly;Week;4;4;S&OP Manager;Supply Chain Director;"Demand Planner; Supply Planner";;"Sales; Production; Procurement";Executive S&OP meeting;"Released S&OP plan; Decisions";"Published plan; Decision log";S&OE;Human activity;Plan published within 1 day;Everyone works from the same numbers;Planning platform;Plan publishing;Promote the approved scenario to the official plan.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Leadership decides on the open trade-offs and the plan is released.;Leadership decision and plan release.;Publish the plan and decisions to all stakeholders.;118;;
-2;S&OE;2.1;1. Monitor execution;Spot deviations early;2.1.1;Track performance;2.1.1.1;Refresh execution data;Supply Chain Director;Business Process Engineer;IT Support;Weekly;Day;1;1;Data Analyst;Operations Planner;;IT Support;;ERP;"Open orders; Production output; Inbound shipments";Execution dataset;Operations Planner;System activity;Data freshness;Data no older than 24 hours;Planning platform;Data integration;Daily refresh from ERP.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Compare actual orders, production and supply against the released plan.;Daily view on orders, output and supply.;Load open orders, production output and inbound supply.;119;;
-2;S&OE;2.1;1. Monitor execution;Spot deviations early;2.1.1;Track performance;2.1.1.2;Review deviation dashboard;Supply Chain Director;Business Process Engineer;Demand Planner;Weekly;Day;1;2;Operations Planner;Supply Chain Director;Demand Planner;Customer Service;;Planning platform;"Execution dataset; Published plan";Deviation list;Operations Planner;Human activity;Deviations detected;Deviations flagged within 1 day;BI dashboard;Deviation dashboard;Plan versus actual per model and line.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Compare actual orders, production and supply against the released plan.;Daily view on orders, output and supply.;Compare actuals with the released plan and flag deviations.;120;;
-2;S&OE;2.2;2. Resolve deviations;Restore a feasible short-term plan;2.2.1;Rebalance the short term;2.2.1.1;Re-plan production sequence;Supply Chain Director;Business Process Engineer;Supply Planner;Weekly;Day;2;3;Operations Planner;Production Manager;Supply Planner;Procurement;Customer Service;Operations Planner;"Deviation list; Published plan";Revised production schedule;Production;Human activity;Schedule adherence;Above 90% adherence;Planning platform;Detailed scheduling;Drag-and-drop sequencing per line.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Rebalance capacity, allocation and supply within the agreed boundaries.;Fix deviations within the S&OP boundaries.;Adjust line sequence for late components or rush orders.;121;;"122; 123"
-2;S&OE;2.2;2. Resolve deviations;Restore a feasible short-term plan;2.2.1;Rebalance the short term;2.2.1.2;Allocate scarce stock;Supply Chain Director;Business Process Engineer;Customer Service;Weekly;Day;3;3;Operations Planner;Commercial Director;Customer Service;Sales Manager;Key Account Manager;Operations Planner;"Deviation list; Allocation rules";Allocation plan;Customer Service;Human activity;Order fill rate;Fill rate above 95% for priority dealers;Planning platform;Allocation;Rule-based allocation by channel priority.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Rebalance capacity, allocation and supply within the agreed boundaries.;Fix deviations within the S&OP boundaries.;Allocate constrained models to channels according to agreed rules.;122;;
-2;S&OE;2.2;2. Resolve deviations;Restore a feasible short-term plan;2.2.1;Rebalance the short term;2.2.1.3;Escalate out-of-bounds issues;Supply Chain Director;Business Process Engineer;S&OP Manager;Weekly;Day;3;3;Operations Planner;Supply Chain Director;;S&OP Manager;Commercial Director;Operations Planner;Deviation list;Escalation;S&OP;Human activity;Escalations resolved;Resolved before next cycle;Spreadsheet;Escalation log;Shared log with owner and due date.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Rebalance capacity, allocation and supply within the agreed boundaries.;Fix deviations within the S&OP boundaries.;Escalate deviations that need an S&OP decision.;123;;
-2;S&OE;2.3;3. Release weekly plan;Give operations one plan to execute;2.3.1;Weekly S&OE meeting;2.3.1.1;S&OE meeting;Supply Chain Director;Business Process Engineer;"Production Manager; Customer Service";Weekly;Day;4;4;Operations Planner;Supply Chain Director;"Production Manager; Customer Service";Procurement;Sales Manager;Operations Planner;"Revised production schedule; Allocation plan";Agreed weekly plan;Operations;Meeting;Meeting held weekly;One agreed plan every week;N/A;;;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Freeze and publish the weekly production and allocation plan.;Agree and release the weekly plan.;Confirm the revised schedule and allocation.;124;;
-2;S&OE;2.3;3. Release weekly plan;Give operations one plan to execute;2.3.1;Weekly S&OE meeting;2.3.1.2;Release weekly plan;Supply Chain Director;Business Process Engineer;;Weekly;Day;5;5;Operations Planner;Production Manager;;;"Production; Warehouse";S&OE meeting;Agreed weekly plan;Released production orders;ERP;System activity;Orders released on time;Released before Friday 12:00;Planning platform;Order release;Push firm orders to ERP.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Freeze and publish the weekly production and allocation plan.;Agree and release the weekly plan.;Freeze the next week and send orders to ERP.;125;;
+  <script type="text/plain" id="pfDemoHarbour">L1_code;L1;L2_code;L2;L2_goal;L3_code;L3;L4_code;L4;BPO;BPE;SME;Frequency;Time_UoM;Start;End;R;A;S;C;I;Supplier;Input;Output;Customer;Type;KPI;Goal;Tool;Tool_function;Tool_desc;L1_Desc;L2_Desc;L3_Desc;L4_Desc;ID;Previous;Next;BPMN_event
+;;;;;;;;Monthly S&OP cycle starts;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Start_Timer
+1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.1;Close the previous period;1.1.1.1;Load sales and shipment actuals;S&OP Manager;Business Process Engineer;Data Analyst;Monthly;Week;1;1;Demand Planner;S&OP Manager;Data Analyst;;Sales Manager;ERP;"Sales orders; Shipments";Actuals dataset;Demand Planner;System activity;Data load on time;Actuals available on day 1;Planning platform;Data integration;Automated nightly import from ERP into the planning platform.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Lock last month's actuals.;Import last month's orders, shipments and returns from ERP.;101;;;
+1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.1;Close the previous period;1.1.1.2;Validate data quality;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;1;1;Data Analyst;S&OP Manager;Demand Planner;IT Support;;Planning platform;"Actuals dataset; Master data";"Validated dataset; Data issue log";"Demand Planner; Supply Planner";Human activity;% records without errors;Fewer than 1% data issues;BI dashboard;Data quality report;Dashboard showing missing and outlier records.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Lock last month's actuals.;Check actuals and master data for gaps and outliers.;102;;;
+1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.2;Refresh master data;1.1.2.1;Update product portfolio;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;1;1;Product Manager;S&OP Manager;Demand Planner;Marketing;Supply Planner;Product management;Launch and phase-out list;Updated product portfolio;"Demand Planner; Supply Planner";Human activity;Portfolio changes processed;No forecasts on obsolete items;Planning platform;Item maintenance;Maintain item status and lifecycle dates.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Keep products, routings and lead times current.;Add new models, phase out discontinued ones.;103;;;
+1;S&OP;1.1;1. Prepare data;Start the cycle on clean, complete data;1.1.2;Refresh master data;1.1.2.2;Update lead times and capacities;S&OP Manager;Business Process Engineer;Procurement;Monthly;Week;1;2;Supply Planner;Supply Chain Director;Procurement;Production Manager;;"Procurement; Production";"Supplier confirmations; Line rates";"Updated lead times; Capacity profile";Supply Planner;Human activity;Lead time accuracy;Lead times within 10% of actuals;Planning platform;Resource maintenance;Maintain capacities per assembly line.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Close last month, refresh master data and actuals so every planner starts from the same baseline.;Keep products, routings and lead times current.;Refresh supplier lead times and line capacities.;104;;;
+1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.1;Generate baseline forecast;1.2.1.1;Run statistical forecast;S&OP Manager;Business Process Engineer;Data Analyst;Monthly;Week;2;2;Demand Planner;S&OP Manager;Data Analyst;;Sales Manager;Planning platform;Validated dataset;Baseline forecast;Demand Planner;System activity;Forecast accuracy (MAPE);MAPE below 25% at model level;Planning platform;Statistical forecasting;Best-fit model selection with seasonality for spring peak.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Statistical forecast per model and channel.;Generate an 18-month baseline per model and sales channel.;105;;;
+1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.1;Generate baseline forecast;1.2.1.2;Review forecast exceptions;S&OP Manager;Business Process Engineer;Data Analyst;Monthly;Week;2;2;Demand Planner;S&OP Manager;Data Analyst;Sales Manager;;Planning platform;"Baseline forecast; Exception list";Reviewed baseline forecast;Sales Manager;Human activity;Bias;Bias within ±5%;BI dashboard;Exception report;Ranks models by forecast error and bias.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Statistical forecast per model and channel.;Investigate models with high error or bias.;106;;;
+;;;;;;;;Sales input requested;;;;;;;;;;;;;;;;;;;;;;;;;;;201;;"107; 108";Start_Message
+1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.2;Enrich with market intelligence;1.2.2.1;Collect sales input;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;2;2;Sales Manager;Commercial Director;Demand Planner;Key Account Manager;;Sales;"Reviewed baseline forecast; Promotion calendar";Sales input;Demand Planner;Human activity;Input submitted on time;All regions submit before week 2;Spreadsheet;Input template;Structured template per region.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Add commercial knowledge the data cannot see.;Capture dealer promotions, tenders and key account changes.;107;;;
+1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.2;Enrich with market intelligence;1.2.2.2;Add marketing events;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;2;2;Marketing Manager;Commercial Director;Demand Planner;Product Manager;;Marketing;Campaign plan;Event uplift;Demand Planner;Human activity;Uplift accuracy;Event uplift within 20%;Planning platform;Event planning;Overlay campaign uplift on the baseline.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Add commercial knowledge the data cannot see.;Include launches, campaigns and trade fairs.;108;;;
+1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.2;Enrich with market intelligence;1.2.2.3;Consolidate demand plan;S&OP Manager;Business Process Engineer;"Sales Manager; Marketing Manager";Monthly;Week;2;3;Demand Planner;S&OP Manager;;"Sales Manager; Marketing Manager";Supply Planner;"Sales; Marketing";"Reviewed baseline forecast; Sales input; Event uplift";Consensus demand plan (draft);Demand review meeting;Human activity;Forecast value add;Consensus beats baseline accuracy;Planning platform;Consensus forecasting;Layered forecast with audit trail per contributor.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Add commercial knowledge the data cannot see.;Merge baseline, sales and marketing input into one plan.;109;"107; 108";;
+1;S&OP;1.2;2. Demand review;Agree one unconstrained demand plan;1.2.3;Hold demand review;1.2.3.1;Demand review meeting;S&OP Manager;Business Process Engineer;Demand Planner;Monthly;Week;3;3;S&OP Manager;Commercial Director;Demand Planner;"Sales Manager; Marketing Manager; Finance Controller";Supply Planner;Demand Planner;Consensus demand plan (draft);Approved demand plan;Supply Planner;Meeting;Decisions documented;Demand plan approved in week 3;N/A;;;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Build and challenge the statistical forecast with sales and marketing input.;Agree the unconstrained demand plan.;Challenge assumptions and agree the demand plan.;110;;;
+;;;;;;;;Consensus demand plan sent to supply;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;End_Message
+1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.1;Plan supply;1.3.1.1;Run supply plan;S&OP Manager;Business Process Engineer;Production Manager;Monthly;Week;3;3;Supply Planner;Supply Chain Director;;Production Manager;Procurement;Demand Planner;"Approved demand plan; Capacity profile; Updated lead times";Constrained supply plan;Supply Planner;System activity;Plan run on time;Plan available within 1 day;Planning platform;Supply optimisation;Constraint-based planning across lines and suppliers.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Translate demand into a feasible supply plan.;Calculate assembly, frame and battery requirements against constraints.;111;;;
+;;;;;;;;Overnight MRP run finished;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Intermediate_Timer
+1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.1;Plan supply;1.3.1.2;Analyse capacity bottlenecks;S&OP Manager;Business Process Engineer;Production Manager;Monthly;Week;3;3;Supply Planner;Supply Chain Director;Production Manager;Procurement;;Planning platform;Constrained supply plan;Bottleneck overview;Supply review meeting;Human activity;Capacity utilisation;No line above 95% for more than 2 weeks;BI dashboard;Capacity heatmap;Utilisation per line per week.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Translate demand into a feasible supply plan.;Identify overloaded lines and critical components.;112;;;
+1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.1;Plan supply;1.3.1.3;Align critical components;S&OP Manager;Business Process Engineer;Supply Planner;Monthly;Week;3;4;Procurement;Supply Chain Director;Supply Planner;Supplier;;Supplier;"Bottleneck overview; Component requirements";Supplier commitments;Supply Planner;Human activity;Supplier confirmation rate;95% of critical volume confirmed;Supplier portal;Collaboration;Share forecasts and collect confirmations.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Translate demand into a feasible supply plan.;Confirm battery and motor availability with suppliers.;113;;;
+1;S&OP;1.3;3. Supply review;Find a feasible supply plan and its constraints;1.3.2;Hold supply review;1.3.2.1;Supply review meeting;S&OP Manager;Business Process Engineer;Production Manager;Monthly;Week;4;4;Supply Planner;Supply Chain Director;Production Manager;"Procurement; Finance Controller";S&OP Manager;Supply Planner;"Constrained supply plan; Supplier commitments";"Approved supply plan; Gap list";S&OP Manager;Meeting;Gaps with owner;Every gap has an owner and option;N/A;;;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Plan assembly capacity, frame and battery supply against the agreed demand.;Agree the supply plan and open constraints.;Agree the supply plan and escalate unresolved gaps.;114;;;
+1;S&OP;1.4;4. Integrated reconciliation;Translate gaps into decisions with financial impact;1.4.1;Build scenarios;1.4.1.1;Create gap-closing scenarios;S&OP Manager;Business Process Engineer;"Supply Planner; Demand Planner";Monthly;Week;4;4;S&OP Manager;Supply Chain Director;"Supply Planner; Demand Planner";Finance Controller;;S&OP Manager;"Gap list; Approved demand plan; Approved supply plan";Scenario set;Finance Controller;Human activity;Scenarios per gap;At least 2 options per major gap;Planning platform;Scenario planning;Copy the plan into scenarios and compare side by side.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Compare demand and supply scenarios in volume and euros and prepare decisions.;Quantify the options to close the gaps.;Model options such as overtime, extra supplier or allocation.;115;;;
+1;S&OP;1.4;4. Integrated reconciliation;Translate gaps into decisions with financial impact;1.4.1;Build scenarios;1.4.1.2;Assess financial impact;S&OP Manager;Business Process Engineer;S&OP Manager;Monthly;Week;4;4;Finance Controller;CFO;S&OP Manager;;Commercial Director;S&OP Manager;Scenario set;Scenario financials;Executive S&OP meeting;Human activity;Plan-to-budget gap;Gap explained per scenario;BI dashboard;Financial bridge;Volume-to-value bridge per scenario.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Compare demand and supply scenarios in volume and euros and prepare decisions.;Quantify the options to close the gaps.;Value each scenario in revenue, margin and working capital.;116;;;
+1;S&OP;1.5;5. Executive S&OP;Take and communicate decisions;1.5.1;Decide and release;1.5.1.1;Executive S&OP meeting;S&OP Manager;Business Process Engineer;Finance Controller;Monthly;Week;4;4;S&OP Manager;CEO;Finance Controller;"Commercial Director; Supply Chain Director; CFO";All planners;S&OP Manager;"Scenario set; Scenario financials";"Decisions; Released S&OP plan";"Planners; Operations";Meeting;Decisions taken on time;All open decisions closed;N/A;;;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Leadership decides on the open trade-offs and the plan is released.;Leadership decision and plan release.;Decide on scenarios and confirm the plan.;117;;;
+1;S&OP;1.5;5. Executive S&OP;Take and communicate decisions;1.5.1;Decide and release;1.5.1.2;Release plan and communicate;S&OP Manager;Business Process Engineer;"Demand Planner; Supply Planner";Monthly;Week;4;4;S&OP Manager;Supply Chain Director;"Demand Planner; Supply Planner";;"Sales; Production; Procurement";Executive S&OP meeting;"Released S&OP plan; Decisions";"Published plan; Decision log";S&OE;Human activity;Plan published within 1 day;Everyone works from the same numbers;Planning platform;Plan publishing;Promote the approved scenario to the official plan.;Monthly Sales & Operations Planning cycle at Harbour Cycles, a fictional e-bike manufacturer. Aligns demand, supply and finance on one plan for the next 18 months.;Leadership decides on the open trade-offs and the plan is released.;Leadership decision and plan release.;Publish the plan and decisions to all stakeholders.;118;;;
+;;;;;;;;S&OP cycle closed;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;End
+;;;;;;;;Weekly S&OE cycle starts (Monday);;;;;;;;;;;;;;;;;;;;;;;;;;;;;;Start_Timer
+2;S&OE;2.1;1. Monitor execution;Spot deviations early;2.1.1;Track performance;2.1.1.1;Refresh execution data;Supply Chain Director;Business Process Engineer;IT Support;Weekly;Day;1;1;Data Analyst;Operations Planner;;IT Support;;ERP;"Open orders; Production output; Inbound shipments";Execution dataset;Operations Planner;System activity;Data freshness;Data no older than 24 hours;Planning platform;Data integration;Daily refresh from ERP.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Compare actual orders, production and supply against the released plan.;Daily view on orders, output and supply.;Load open orders, production output and inbound supply.;119;;;
+2;S&OE;2.1;1. Monitor execution;Spot deviations early;2.1.1;Track performance;2.1.1.2;Review deviation dashboard;Supply Chain Director;Business Process Engineer;Demand Planner;Weekly;Day;1;2;Operations Planner;Supply Chain Director;Demand Planner;Customer Service;;Planning platform;"Execution dataset; Published plan";Deviation list;Operations Planner;Human activity;Deviations detected;Deviations flagged within 1 day;BI dashboard;Deviation dashboard;Plan versus actual per model and line.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Compare actual orders, production and supply against the released plan.;Daily view on orders, output and supply.;Compare actuals with the released plan and flag deviations.;120;;;
+2;S&OE;2.2;2. Resolve deviations;Restore a feasible short-term plan;2.2.1;Rebalance the short term;2.2.1.1;Re-plan production sequence;Supply Chain Director;Business Process Engineer;Supply Planner;Weekly;Day;2;3;Operations Planner;Production Manager;Supply Planner;Procurement;Customer Service;Operations Planner;"Deviation list; Published plan";Revised production schedule;Production;Human activity;Schedule adherence;Above 90% adherence;Planning platform;Detailed scheduling;Drag-and-drop sequencing per line.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Rebalance capacity, allocation and supply within the agreed boundaries.;Fix deviations within the S&OP boundaries.;Adjust line sequence for late components or rush orders.;121;;"122; 123";
+2;S&OE;2.2;2. Resolve deviations;Restore a feasible short-term plan;2.2.1;Rebalance the short term;2.2.1.2;Allocate scarce stock;Supply Chain Director;Business Process Engineer;Customer Service;Weekly;Day;3;3;Operations Planner;Commercial Director;Customer Service;Sales Manager;Key Account Manager;Operations Planner;"Deviation list; Allocation rules";Allocation plan;Customer Service;Human activity;Order fill rate;Fill rate above 95% for priority dealers;Planning platform;Allocation;Rule-based allocation by channel priority.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Rebalance capacity, allocation and supply within the agreed boundaries.;Fix deviations within the S&OP boundaries.;Allocate constrained models to channels according to agreed rules.;122;;;
+2;S&OE;2.2;2. Resolve deviations;Restore a feasible short-term plan;2.2.1;Rebalance the short term;2.2.1.3;Escalate out-of-bounds issues;Supply Chain Director;Business Process Engineer;S&OP Manager;Weekly;Day;3;3;Operations Planner;Supply Chain Director;;S&OP Manager;Commercial Director;Operations Planner;Deviation list;Escalation;S&OP;Human activity;Escalations resolved;Resolved before next cycle;Spreadsheet;Escalation log;Shared log with owner and due date.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Rebalance capacity, allocation and supply within the agreed boundaries.;Fix deviations within the S&OP boundaries.;Escalate deviations that need an S&OP decision.;123;;;
+;;;;;;;;Issue escalated to management;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;End_Escalation
+2;S&OE;2.3;3. Release weekly plan;Give operations one plan to execute;2.3.1;Weekly S&OE meeting;2.3.1.1;S&OE meeting;Supply Chain Director;Business Process Engineer;"Production Manager; Customer Service";Weekly;Day;4;4;Operations Planner;Supply Chain Director;"Production Manager; Customer Service";Procurement;Sales Manager;Operations Planner;"Revised production schedule; Allocation plan";Agreed weekly plan;Operations;Meeting;Meeting held weekly;One agreed plan every week;N/A;;;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Freeze and publish the weekly production and allocation plan.;Agree and release the weekly plan.;Confirm the revised schedule and allocation.;124;;;
+2;S&OE;2.3;3. Release weekly plan;Give operations one plan to execute;2.3.1;Weekly S&OE meeting;2.3.1.2;Release weekly plan;Supply Chain Director;Business Process Engineer;;Weekly;Day;5;5;Operations Planner;Production Manager;;;"Production; Warehouse";S&OE meeting;Agreed weekly plan;Released production orders;ERP;System activity;Orders released on time;Released before Friday 12:00;Planning platform;Order release;Push firm orders to ERP.;Weekly Sales & Operations Execution: keeps the first 8 weeks of the plan feasible and resolves short-term deviations.;Freeze and publish the weekly production and allocation plan.;Agree and release the weekly plan.;Freeze the next week and send orders to ERP.;125;;;
+;;;;;;;;Weekly plan published to ERP;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;End_Signal
 </script>
   <script>
   (function () {
@@ -3367,8 +3375,82 @@
       return null;
     }
 
+    // ── BPMN EVENTS (CSV column BPMN_event) ───────────────────────────────
+    // A row with a value in BPMN_event is a BPMN event (start, intermediate or
+    // end) instead of a step; its L4 text describes the event. Event rows sit
+    // between the normal rows in flow order and usually leave L1 to L3 empty:
+    // a start event then belongs to the process of the first normal row below
+    // it, any other event to the process of the last normal row above it.
+    // Events do not get a code or a lane of their own. For now only the
+    // draw.io export draws them as BPMN shapes (outline + symbol below are the
+    // draw.io mxgraph.bpmn.event style values).
+    const BPMN_EVENTS = (() => {
+      const t = {};
+      const add = (kind, outline, list) => list.forEach(([name, symbol]) => { t[name.toLowerCase()] = { name, kind, outline, symbol }; });
+      add('start', 'standard', [['Start', 'general'], ['Start_Message', 'message'], ['Start_Timer', 'timer'],
+        ['Start_Conditional', 'conditional'], ['Start_Signal', 'signal'], ['Start_Multiple', 'multiple'],
+        ['Start_Parallel_Multiple', 'parallelMultiple']]);
+      add('intermediate', 'catching', [['Intermediate_Message_Catch', 'message'], ['Intermediate_Timer', 'timer'],
+        ['Intermediate_Conditional', 'conditional'], ['Intermediate_Link_Catch', 'link'], ['Intermediate_Signal_Catch', 'signal'],
+        ['Intermediate_Multiple_Catch', 'multiple'], ['Intermediate_Parallel_Multiple_Catch', 'parallelMultiple']]);
+      add('intermediate', 'throwing', [['Intermediate', 'general'], ['Intermediate_Message_Throw', 'message'],
+        ['Intermediate_Escalation_Throw', 'escalation'], ['Intermediate_Link_Throw', 'link'],
+        ['Intermediate_Compensation_Throw', 'compensation'], ['Intermediate_Signal_Throw', 'signal'],
+        ['Intermediate_Multiple_Throw', 'multiple']]);
+      add('end', 'end', [['End', 'terminate2'], ['End_Message', 'message'], ['End_Escalation', 'escalation'],
+        ['End_Error', 'error'], ['End_Cancel', 'cancel'], ['End_Compensation', 'compensation'], ['End_Signal', 'signal'],
+        ['End_Multiple', 'multiple'], ['End_Terminate', 'terminate']]);
+      return t;
+    })();
+    // "start message", "Start-Message" and "START_MESSAGE" all mean Start_Message
+    const bpmnKey = v => String(v == null ? '' : v).trim().replace(/[\s-]+/g, '_').toLowerCase();
+    // The event of a step (its _meta) or CSV row, or null for a normal step
+    function bpmnEventOf(m) {
+      const k = m ? bpmnKey(m.BPMN_event) : '';
+      return k ? (BPMN_EVENTS[k] || null) : null;
+    }
+    // The BPMN_event value of a raw CSV row (a few header spellings accepted)
+    function bpmnRaw(row) {
+      const v = row.BPMN_event != null ? row.BPMN_event : row.BPMN_Event != null ? row.BPMN_Event : row['BPMN event'];
+      return v != null ? String(v).trim() : '';
+    }
+    // Event rows get the L1 to L3 (and codes) of the process they belong to
+    // when those are empty, and their own BPMN_event under one spelling.
+    function bpmnPlaceRows(rows) {
+      if (!rows.some(r => bpmnRaw(r))) return rows;
+      const filled = r => ['L1', 'L2', 'L3'].some(c => r[c] != null && String(r[c]).trim());
+      const find = (i, dir) => {
+        for (let j = i + dir; j >= 0 && j < rows.length; j += dir) if (!bpmnRaw(rows[j]) && filled(rows[j])) return rows[j];
+        return null;
+      };
+      return rows.map((r, i) => {
+        const ev = bpmnRaw(r);
+        if (!ev) return r;
+        const out = Object.assign({}, r, { BPMN_event: ev });
+        if (!String(out.L4 == null ? '' : out.L4).trim()) out.L4 = ev.replace(/_/g, ' ');
+        if (filled(r)) return out;
+        const src = bpmnKey(ev).startsWith('start') ? (find(i, 1) || find(i, -1)) : (find(i, -1) || find(i, 1));
+        if (src) ['L1', 'L1_code', 'L2', 'L2_code', 'L3', 'L3_code'].forEach(c => { out[c] = src[c]; });
+        return out;
+      });
+    }
+    // Problems with BPMN_event values, for the import preview
+    function bpmnWarnings(rows) {
+      const warn = [];
+      const placed = bpmnPlaceRows(rows);
+      rows.forEach((r, i) => {
+        const ev = bpmnRaw(r);
+        if (!ev) return;
+        const where = 'Row ' + (i + 2) + (r.L4 ? ' ("' + String(r.L4).trim() + '")' : '');
+        if (!BPMN_EVENTS[bpmnKey(ev)]) warn.push(where + ': "' + ev + '" is not a known BPMN event (drawn as a normal step)');
+        if (!String(placed[i].L1 == null ? '' : placed[i].L1).trim()) warn.push(where + ': no process found for this event (skipped)');
+      });
+      return warn;
+    }
+
     function buildTree(rows) {
       const t = {};
+      rows = bpmnPlaceRows(rows);
       for (const row of rows) {
         const levels = [row.L1,row.L2,row.L3,row.L4]
           .map(v => v != null ? String(v).trim() : '').filter(Boolean);
@@ -3398,7 +3480,7 @@
               BPO:row.BPO, BPE:row.BPE, SME:row.SME,
               Tool_function:row.Tool_function, Tool_navigation:row.Tool_navigation, Tool_desc:row.Tool_desc,
               Tool_link:row.Tool_link, TestScript_link:row.TestScript_link,
-              ID:row.ID, Previous:row.Previous, Next:row.Next,
+              ID:row.ID, Previous:row.Previous, Next:row.Next, BPMN_event:row.BPMN_event,
               Time_UoM: rawUoM ? String(rawUoM).trim() : '',
               Frequency: rawFreq ? String(rawFreq).trim() : '',
               Start: (rawStart !== '' && rawStart != null && !isNaN(Number(rawStart))) ? Number(rawStart) : null,
@@ -3479,14 +3561,23 @@
         FLOW_SPLIT(m.Next).forEach(id => add(k, byId.get(id.toLowerCase())));
         FLOW_SPLIT(m.Previous).forEach(id => add(byId.get(id.toLowerCase()), k));
       });
+      // BPMN events: nothing flows into a start event or out of an end event
+      const kindOf = k => { const ev = bpmnEventOf(children[k] && children[k]._meta); return ev ? ev.kind : ''; };
+      const csvLink = (a, b) => kindOf(a) !== 'end' && kindOf(b) !== 'start';
+      // A group without links whose CSV order would run out of an end event or
+      // into a start event is linked along its CSV order without those arrows
+      const eventBreak = !edges.length && keys.some((k, i) => i > 0 && !csvLink(keys[i - 1], k));
       let result = null;
-      if (edges.length) {
+      if (eventBreak) {
+        keys.forEach((k, i) => { if (i > 0 && csvLink(keys[i - 1], k)) add(keys[i - 1], k); });
+        result = flowLayout(keys, edges);
+      } else if (edges.length) {
         const touched = new Set();
         edges.forEach(e => { touched.add(e.from); touched.add(e.to); });
         keys.forEach((k, i) => {
           if (touched.has(k)) return;
-          if (i > 0) add(keys[i - 1], k);
-          if (i < keys.length - 1) add(k, keys[i + 1]);
+          if (i > 0 && csvLink(keys[i - 1], k)) add(keys[i - 1], k);
+          if (i < keys.length - 1 && csvLink(k, keys[i + 1])) add(k, keys[i + 1]);
         });
         result = flowLayout(keys, edges);
       }
@@ -9088,8 +9179,12 @@
     function expBuildCodeOf(mode, start) {
       const map = new Map();
       (function walk(nodes, basePath, parentCode) {
-        Object.keys(nodes).forEach((k, i) => {
+        let i = -1;
+        Object.keys(nodes).forEach(k => {
           const n = nodes[k], p = basePath.concat(k);
+          // BPMN events get no code and don't count in the numbering
+          if (bpmnEventOf(n._meta)) { map.set(expKey(p), ''); return; }
+          i++;
           const code = (mode === 'data' && n._code) ? String(n._code)
             : parentCode ? parentCode + '.' + (i + 1) : String(start + i);
           map.set(expKey(p), code);
@@ -10601,6 +10696,7 @@
         const dataCode = nodeObj && nodeObj._code ? String(nodeObj._code) : '';
         if (opts.codeOf) return opts.codeOf(path) || '';
         if (!opts.showCodes) return dataCode;
+        if (bpmnEventOf(nodeObj && nodeObj._meta)) return '';
         if (opts.codeMode === 'data' && dataCode) return dataCode;
         const start = Number.isFinite(opts.codeStart) ? opts.codeStart : 1;
         return parentCode ? parentCode + '.' + (i + 1) : String(start + i);
@@ -10803,10 +10899,30 @@
 
       // Lanes in order of first use; Unassigned always last
       const laneOfKey = {}, laneNames = [];
+      const isEvent = k => !!bpmnEventOf(steps[k]._meta);
+      const flow = keys.length > 1 ? flowOf(steps) : null;
       keys.forEach(k => {
+        if (isEvent(k)) return;
         const v = swimLaneOf(steps[k], field) || EXP_UNASSIGNED;
         laneOfKey[k] = v;
         if (v !== EXP_UNASSIGNED && !laneNames.includes(v)) laneNames.push(v);
+      });
+      // BPMN events have no lane of their own: they go in the lane of the
+      // nearest step they connect to (before it first, then after it)
+      keys.forEach((k, i) => {
+        if (!isEvent(k)) return;
+        const seen = new Set([k]);
+        let todo = [k], lane = '';
+        while (todo.length && !lane) {
+          const next = [];
+          todo.forEach(t => {
+            const j = keys.indexOf(t);
+            const near = flow ? flowPrev(flow, t).concat(flowNext(flow, t)) : [keys[j - 1], keys[j + 1]].filter(Boolean);
+            near.forEach(nk => { if (seen.has(nk)) return; seen.add(nk); if (!lane && laneOfKey[nk] && !isEvent(nk)) lane = laneOfKey[nk]; next.push(nk); });
+          });
+          todo = next;
+        }
+        laneOfKey[k] = lane || laneNames[0] || EXP_UNASSIGNED;
       });
       if (keys.some(k => laneOfKey[k] === EXP_UNASSIGNED)) laneNames.push(EXP_UNASSIGNED);
 
@@ -10820,7 +10936,6 @@
       // Place along the flow: one slot per step in CSV order, or with Previous /
       // Next links the step's flow column, with an extra slot where two steps
       // of one column fall in the same lane
-      const flow = keys.length > 1 ? flowOf(steps) : null;
       const slotOf = {};
       let n = keys.length;
       if (flow) {
@@ -10958,6 +11073,7 @@
       const m = sh.meta;
       if (m) {
         rows.push(['RowID', 'ID', m.ID]);
+        rows.push(['BPMN_event', 'BPMN event', m.BPMN_event]);
         [['Type','Type'],['Frequency','Frequency'],['Time_UoM','Time unit'],['Start','Start'],['End','End'],
          ['R','Responsible'],['A','Accountable'],['S','Support'],['C','Consulted'],['I','Informed'],
          ['BPO','BPO'],['BPE','BPE'],['SME','SME'],
@@ -11200,6 +11316,8 @@
     // Same layout as the SVG export, as draw.io XML (mxfile). Process data is
     // stored as shape properties (Edit Data in draw.io). The XML can be pasted
     // straight onto a draw.io canvas or saved as a .drawio file.
+    const BPMN_EVENT_SIZE = 50;            // draw.io BPMN event circle (its palette size)
+    const BPMN_EVENT_STROKE = '#1c3620';
     function buildDrawioXml(result, pageName) {
       return '<mxfile host="Nexus" type="device">\n' + buildDrawioDiagram(result, pageName) + '</mxfile>\n';
     }
@@ -11216,6 +11334,7 @@
       const label = t => vsdxEsc(String(t).split('\n').map(escHtml).join('<br>'));
       const cells = [], icons = [];
       let id = 2;
+      const tbFlow = result.swim ? !result.swim.horizontal : (result.arrows || []).some(a => a.tb);
       // Swimlanes: one pool with a lane per group, as native draw.io containers.
       // Lanes are children of the pool and steps children of their lane, with
       // coordinates relative to the container; connectors stay on the page.
@@ -11252,6 +11371,23 @@
           icons.push('<object id="s' + i + 'go" label="\u2197"' + link + '>' +
             '<mxCell style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=' + sh.stroke +
             ';" vertex="1" parent="' + parentOf(sh) + '">' + geo({ x: g.x + g.w - 22, y: g.y + 2, w: 20, h: 20 }) + '</mxCell></object>');
+        }
+        const ev = bpmnEventOf(sh.meta);
+        if (ev) {
+          // BPMN event: draw.io's own event shape, a circle in the middle of
+          // the step's place with the text below it, wrapped at the step's width
+          const g = relGeo(sh), D = BPMN_EVENT_SIZE, fs = SVG_LAYOUT.FONT - 1;
+          cells.push('<object id="s' + i + '" label="' + label(String(sh.text).replace(/\n/g, ' ')) + '"' + link + attrs + '>' +
+            '<mxCell style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];' +
+            'shape=mxgraph.bpmn.event;html=1;labelBackgroundColor=none;whiteSpace=wrap;' +
+            // Top to bottom the arrows run through the bottom: the text goes to the right
+            (tbFlow ? 'labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;labelWidth=160;'
+              : 'verticalLabelPosition=bottom;verticalAlign=top;align=center;labelWidth=' + (sh.w - 20) + ';') +
+            'perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=' + ev.outline + ';symbol=' + ev.symbol + ';' +
+            'fillColor=#ffffff;strokeColor=' + BPMN_EVENT_STROKE + ';fontColor=' + EXP_TEXTS[EXP_TEXTS.length - 1] + ';fontSize=' + fs +
+            ';" vertex="1" parent="' + parentOf(sh) + '">' + geo({ x: g.x + g.w / 2 - D / 2, y: g.y + g.h / 2 - D / 2, w: D, h: D }) +
+            '</mxCell></object>');
+          return;
         }
         cells.push('<object id="s' + i + '" label="' + label(sh.text) + '"' + link + attrs + '>' +
           '<mxCell style="' + shapeStyle + 'whiteSpace=wrap;html=1;' +
@@ -11817,6 +11953,17 @@
               (fw.length > 8 ? '<li>+ ' + (fw.length - 8) + ' more</li>' : '') + '</ul></div>';
           }
         } catch (_) { /* the preview still works without the check */ }
+        try {
+          const bw = bpmnWarnings(rows);
+          const nEv = rows.filter(r => bpmnRaw(r)).length;
+          if (bw.length) {
+            flowNote += '<div class="imp-flow-warn"><strong>BPMN_event: ' + bw.length + ' issue' + (bw.length > 1 ? 's' : '') +
+              '</strong><ul>' +
+              bw.slice(0, 8).map(w => '<li>' + impEsc(w) + '</li>').join('') +
+              (bw.length > 8 ? '<li>+ ' + (bw.length - 8) + ' more</li>' : '') + '</ul></div>';
+          }
+          if (nEv) flowNote = ' · <strong>' + nEv + '</strong> BPMN event' + (nEv > 1 ? 's' : '') + flowNote;
+        } catch (_) { /* idem */ }
         impPreviewMeta.innerHTML =
           '<strong>' + rows.length + '</strong> rows · ' +
           '<strong>' + l1Count + '</strong> L1 processes' + flowNote;
