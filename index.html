@@ -11564,11 +11564,22 @@
           .filter(([k]) => k !== 'Name')
           .map(([k, , v]) => ' ' + k.replace(/[^A-Za-z0-9_]/g, '_') + '="' + vsdxEsc(String(v).trim()) + '"').join('');
         const to = opts.linkOf ? opts.linkOf(sh) : null;
-        const link = to ? ' link="data:page/id,' + vsdxEsc(to.id) + '" tooltip="' + vsdxEsc('Open tab: ' + to.name) + '"' : '';
+        // Hover text in draw.io: R (responsible) and the description; the
+        // visible box text stays as it is. A tab link without R/description
+        // keeps its "Open tab" text; a BPMN event without either gets its own text.
+        const tipR = sh.meta && sh.meta.R != null ? String(sh.meta.R).trim() : '';
+        const tipD = sh.desc != null ? String(sh.desc).trim() : '';
+        const tipParts = [];
+        if (tipR) tipParts.push('R: ' + tipR);
+        if (tipD) tipParts.push(tipD);
+        if (to && tipParts.length) tipParts.push('Open tab: ' + to.name);
+        let tipTxt = tipParts.length ? tipParts.join('\n\n') : (to ? 'Open tab: ' + to.name : '');
+        if (!tipTxt && bpmnEventOf(sh.meta)) tipTxt = String(sh.text).replace(/\n/g, ' ');
+        const link = (to ? ' link="data:page/id,' + vsdxEsc(to.id) + '"' : '') + (tipTxt ? ' tooltip="' + vsdxEsc(tipTxt).replace(/\n/g, '&#xa;') + '"' : '');
         if (to) {
           // Small arrow in the top right corner: this block has its own tab
           const g = relGeo(sh);
-          icons.push('<object id="s' + i + 'go" label="\u2197"' + link + '>' +
+          icons.push('<object id="s' + i + 'go" label="\u2197" link="data:page/id,' + vsdxEsc(to.id) + '" tooltip="' + vsdxEsc('Open tab: ' + to.name) + '">' +
             '<mxCell style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=' + sh.stroke +
             ';" vertex="1" parent="' + parentOf(sh) + '">' + geo({ x: g.x + g.w - 22, y: g.y + 2, w: 20, h: 20 }) + '</mxCell></object>');
         }
