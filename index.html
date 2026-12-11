@@ -9326,26 +9326,49 @@
       return Number.isFinite(num) ? num : 1;
     }
 
-    function sanitizeFileName(s) {
-      return String(s).replace(/[\/\\:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 90) || 'export';
+    // Windows-safe file name part: no illegal characters, no control characters,
+    // no trailing dots/spaces, no reserved device names, capped at `max` characters
+    // (cut at a word boundary where possible).
+    const EXP_NAME_MAX = 80;          // whole base name, before the extension
+    function sanitizeFileName(s, max) {
+      max = max || 90;
+      let t = String(s).replace(/[\u0000-\u001f\/\\:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
+      if (t.length > max) {
+        const cut = t.slice(0, max);
+        const sp = cut.lastIndexOf(' ');
+        t = (sp >= max * 0.6 ? cut.slice(0, sp) : cut);
+      }
+      t = t.replace(/[. \-]+$/, '');
+      if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i.test(t)) t = '_' + t;
+      return t || 'export';
     }
-    // File name for a diagram: "S&OP - 1.2 Demand review"
-    function expFileBase(path, codeOf) {
+    // File name for a diagram: "S&OP - 1.2 Demand review". Capped so the full path
+    // stays under the Windows limit: when the parent chain makes it too long the
+    // parents are dropped (nearest first kept) and finally the last name is cut,
+    // always keeping the code in front. `reserve` = length of the suffix added later.
+    function expFileBase(path, codeOf, reserve) {
       if (!path.length) return 'All processes';
-      const names = path.map(sanitizeFileName);
+      const max = EXP_NAME_MAX - (reserve || 0);
       const code = codeOf ? codeOf(path) : '';
-      if (code) names[names.length - 1] = sanitizeFileName(code) + ' ' + names[names.length - 1];
-      return names.join(' - ');
+      const last = (code ? sanitizeFileName(code) + ' ' : '') + sanitizeFileName(path[path.length - 1]);
+      const parents = path.slice(0, -1).map(x => sanitizeFileName(x, 30));
+      let name = last;
+      for (let i = parents.length - 1; i >= 0; i--) {
+        const next = parents[i] + ' - ' + name;
+        if (next.length > max) break;
+        name = next;
+      }
+      return name.length > max ? sanitizeFileName(name, max) : name;
     }
     // File name and title of one diagram
     function expSpecName(spec, codeOf) {
       if (spec.parent) {
         const lvl = expStart();
-        return { base: expFileBase(spec.parent, codeOf) + ' (L' + lvl + ')', title: spec.parent[spec.parent.length - 1] };
+        return { base: expFileBase(spec.parent, codeOf, 6) + ' (L' + lvl + ')', title: spec.parent[spec.parent.length - 1] };
       }
       if (spec.paths.length === 1) {
         const p = spec.paths[0];
-        return { base: expFileBase(p, codeOf) + (spec.swim ? ' (swimlanes)' : ''), title: p[p.length - 1] };
+        return { base: expFileBase(p, codeOf, 12) + (spec.swim ? ' (swimlanes)' : ''), title: p[p.length - 1] };
       }
       const lvl = expStart();
       if (lvl === 1 && spec.paths.length === expPathsAt(1).length) return { base: 'All processes', title: 'All processes' };
@@ -9953,7 +9976,7 @@
         dl.addEventListener('click', async () => {
           const blob = await expItemBlob(i);
           if (!blob) { showExportToast('Export failed: diagram too large at this scale'); return; }
-          saveBlob(blob, e.base + ext);
+          saveBlob(blob, sanitizeFileName(e.base) + ext);
           flash(dl, 'Downloaded ✓');
         });
         li.appendChild(dl);
@@ -10804,7 +10827,7 @@
       const fmt = expFmt();
       if (expOut.total > 1) {
         const ext = expItemExt();
-        await saveFiles(expFileEntries().map((e, i) => ({ name: e.base + ext, make: () => expItemBlob(i) })),
+        await saveFiles(expFileEntries().map((e, i) => ({ name: sanitizeFileName(e.base) + ext, make: () => expItemBlob(i) })),
                         'Nexus export ' + new Date().toISOString().slice(0, 10));
         return;
       }
@@ -10815,7 +10838,7 @@
       }
       const blob = await expFileBlob(expOut.fr, expOut.title);
       if (!blob) { showExportToast('Export failed: diagram too large for ' + fmt.toUpperCase() + ' at this scale'); return; }
-      saveBlob(blob, expOut.base + EXPORT_EXT[fmt]);
+      saveBlob(blob, sanitizeFileName(expOut.base) + EXPORT_EXT[fmt]);
       showExportToast('Exported ' + EXPORT_LABEL[fmt]);
     }
 
