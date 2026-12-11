@@ -1250,6 +1250,18 @@
     .exp-tab-rule .exp-tab-tools button { background: none; border: none; color: var(--txt4); cursor: pointer; font-size: .85rem; padding: .05rem .3rem; border-radius: 5px; }
     .exp-tab-rule .exp-tab-tools button:hover:not(:disabled) { background: var(--bdr-xs); color: var(--txt); }
     .exp-tab-rule .exp-tab-tools button:disabled { opacity: .3; cursor: default; }
+    .exp-ov-btn { background: none; border: 1px solid var(--bdr-s); color: var(--txt3); cursor: pointer; font-size: .72rem; padding: .08rem .45rem; border-radius: 999px; white-space: nowrap; }
+    .exp-ov-btn:hover { border-color: var(--acc); color: var(--acc-t); }
+    .exp-ov-btn.custom { border-color: var(--acc); color: var(--acc-t); }
+    .exp-proc-item .exp-ov-btn { margin-left: auto; flex: none; }
+    .exp-ov { flex: 1 0 100%; display: grid; grid-template-columns: max-content 1fr; gap: .3rem .6rem; align-items: center;
+      font-size: .78rem; color: var(--txt3); border-top: 1px dashed var(--bdr-s); margin-top: .15rem; padding: .45rem .1rem .2rem; cursor: default; }
+    .exp-proc-ov { margin: .1rem .65rem .35rem 1.4rem; border: 1px solid var(--bdr-s); border-radius: 8px; background: var(--surf2); padding: .3rem .55rem; }
+    .exp-proc-ov .exp-ov { border-top: none; margin: 0; padding: .1rem 0; }
+    .exp-ov select { width: auto; max-width: 100%; }
+    .exp-ov .exp-ov-lv { display: inline-flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+    .exp-ov .exp-ov-hint { grid-column: 1 / -1; font-size: .72rem; color: var(--txt4); }
+    .exp-ov .exp-ov-reset { grid-column: 1 / -1; justify-self: start; }
     .exp-tab-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
     .exp-tabset-save { display: inline-flex; align-items: center; gap: .5rem; }
     .exp-tabset-save input { width: 11.5rem; }
@@ -3508,7 +3520,10 @@
     const FLOW_STYLE_KEY = 'nexus.flowStyle';
     let appFlowStyle = 'graph';
     // The export window has its own choice; everything else follows the app
+    // While the export builds one diagram, expFlowOv ('graph' | 'linear') is that diagram's own choice
+    var expFlowOv = null;
     function flowLinear() {
+      if (expFlowOv) return expFlowOv === 'linear';
       const m = document.getElementById('exportModal');
       if (m && !m.classList.contains('hidden') && typeof expSettings !== 'undefined') return expSettings.flowStyle === 'linear';
       return appFlowStyle === 'linear';
@@ -8910,7 +8925,42 @@
       // tab for the whole overview (0) or for each process at L1..L3; f..t:
       // the levels each tab shows. tabNav: clickable blocks and back buttons.
       tabRules: [{ u: 0, f: 1, t: 2 }, { u: 2, f: 2, t: 3 }], tabNav: false,
+      // Own layout per process (one file per process, swimlanes): path key -> override, see expCleanOv
+      procOv: {},
     };
+
+    // Per-rule / per-process layout overrides. Every key is optional; a missing
+    // key means "same as the global setting". direction lr|tb, flowStyle
+    // graph|linear, layout standard|swimlane, laneField, codes on|off,
+    // lv: { level: { o: h|v, a: true|false } }
+    function expCleanOv(ov) {
+      const out = {};
+      if (!ov || typeof ov !== 'object') return out;
+      if (['lr', 'tb'].includes(ov.direction)) out.direction = ov.direction;
+      if (['graph', 'linear'].includes(ov.flowStyle)) out.flowStyle = ov.flowStyle;
+      if (['standard', 'swimlane'].includes(ov.layout)) out.layout = ov.layout;
+      if (EXP_LANE_FIELDS.some(([f]) => f === ov.laneField)) out.laneField = ov.laneField;
+      if (['on', 'off'].includes(ov.codes)) out.codes = ov.codes;
+      if (ov.lv && typeof ov.lv === 'object') {
+        const lv = {};
+        for (let l = 1; l <= EXP_MAX_LEVEL; l++) {
+          const x = ov.lv[l];
+          if (!x || typeof x !== 'object') continue;
+          const y = {};
+          if (['h', 'v'].includes(x.o)) y.o = x.o;
+          if (typeof x.a === 'boolean') y.a = x.a;
+          if (Object.keys(y).length) lv[l] = y;
+        }
+        if (Object.keys(lv).length) out.lv = lv;
+      }
+      return out;
+    }
+    const expOvEmpty = ov => !ov || !Object.keys(ov).length;
+    function expCleanProcOv(m) {
+      const out = {};
+      if (m && typeof m === 'object') Object.keys(m).forEach(k => { const c = expCleanOv(m[k]); if (!expOvEmpty(c)) out[k] = c; });
+      return out;
+    }
 
     // Tab rules as saved (settings or a saved set), made valid
     function expCleanRules(rules) {
@@ -8918,7 +8968,9 @@
         const u = Math.max(0, Math.min(EXP_MAX_LEVEL - 1, Math.round(r.u) || 0));
         const f = Math.max(1, Math.min(EXP_MAX_LEVEL, Math.round(r.f) || 1));
         const t = Math.max(f, u, Math.min(EXP_MAX_LEVEL, Math.round(r.t) || f));
-        return { u, f, t };
+        const rule = { u, f, t }, ov = expCleanOv(r.ov);
+        if (!expOvEmpty(ov)) rule.ov = ov;
+        return rule;
       });
     }
     // Saved tab sets ({ name, rules }), kept apart from the settings so that
@@ -8966,6 +9018,7 @@
       d.excluded = d.excluded.filter(k => typeof k === 'string');
       d.parentLevels = d.parentLevels.filter(l => Number.isInteger(l) && l >= 1 && l < EXP_MAX_LEVEL);
       d.tabRules = expCleanRules(d.tabRules);
+      d.procOv = expCleanProcOv(saved && saved.procOv);
       if (!d.tabRules.length) d.tabRules = EXP_DEFAULTS.tabRules.map(r => Object.assign({}, r));
       return d;
     }
@@ -9002,7 +9055,25 @@
     const expKey  = p => p.join('\u001f');
     // Swimlanes: SVG, PNG, HTML and draw.io (not Visio, not the dashboard)
     const EXP_SWIM_FORMATS = ['svg', 'png', 'html', 'drawio'];
-    const expSwimOn = () => expSettings.layout === 'swimlane' && expType() !== 'dashboard' && EXP_SWIM_FORMATS.includes(expFmt());
+    const expSwimFmtOk = () => expType() !== 'dashboard' && EXP_SWIM_FORMATS.includes(expFmt());
+    const expSwimOn = () => expSettings.layout === 'swimlane' && expSwimFmtOk();
+    // The settings one diagram really uses: the global ones, with the
+    // overrides of its tab rule or process on top
+    function expEff(ov) {
+      ov = ov || {};
+      const s = expSettings, levels = {};
+      Object.keys(s.levels).forEach(l => {
+        const g = s.levels[l], o = (ov.lv && ov.lv[l]) || {};
+        levels[l] = { o: o.o || g.o, a: o.a !== undefined ? o.a : !!g.a };
+      });
+      return {
+        direction: ov.direction || s.direction, flowStyle: ov.flowStyle || s.flowStyle,
+        swim: (ov.layout || s.layout) === 'swimlane' && expSwimFmtOk(),
+        laneField: ov.laneField || s.laneField,
+        showCodes: ov.codes ? ov.codes === 'on' : !!s.showCodes, levels,
+      };
+    }
+    const expProcOv = p => expSettings.procOv[expKey(p)] || null;
     // draw.io and HTML: all tabs in one file (built from the tab rules)
     const expTabsCan = () => (expType() === 'flowchart' && expFmt() === 'drawio') || (expType() === 'code' && expFmt() === 'html');
     const expTabsOn = () => expSettings.files === 'tabs' && expTabsCan();
@@ -9053,9 +9124,19 @@
       if (expType() === 'dashboard') return [];
       if (expTabsOn()) return expTabSpecs();
       const checked = expChecked();
-      if (expSwimOn()) {
-        return checked.filter(p => { const n = expNodeAt(p); return n && Object.keys(n._children).length; })
-          .map(p => ({ paths: [p], swim: true }));
+      if (expSwimOn() || expFilesMode() === 'each') {
+        // One diagram per process, each with its own layout overrides
+        const out = [];
+        checked.forEach(p => {
+          const ov = expProcOv(p), n = expNodeAt(p), kids = !!(n && Object.keys(n._children).length);
+          let swim = expEff(ov).swim;
+          if (swim && !kids) {
+            if (expSwimOn() && !(ov && ov.layout)) return;   // global swimlanes: nothing to show without steps
+            swim = false;
+          }
+          out.push(ov ? { paths: [p], swim, ov } : { paths: [p], swim });
+        });
+        return out;
       }
       if (!checked.length) return [];
       if (expFilesMode() === 'parent' && expStart() > 1) {
@@ -9068,7 +9149,6 @@
         });
         return Array.from(groups.values());
       }
-      if (expFilesMode() !== 'one') return checked.map(p => ({ paths: [p] }));
       return [{ paths: checked }];
     }
 
@@ -9083,7 +9163,7 @@
     function expTabSpecs() {
       const checked = expChecked();
       if (!checked.length) return [];
-      const S = expStart(), swim = expSwimOn();
+      const S = expStart();
       const chk = new Set(checked.map(expKey)), up = new Set();
       checked.forEach(p => { for (let i = 1; i <= p.length; i++) up.add(expKey(p.slice(0, i))); });
       const inScope = q => up.has(expKey(q)) || (q.length > S && chk.has(expKey(q.slice(0, S))));
@@ -9104,7 +9184,7 @@
           const kids = n ? Object.keys(n._children).map(k => p.concat(k)).filter(inScope) : [];
           if (r.t > r.u && !kids.length) return;   // nothing below it to show
           tabs.push({ tab: 'proc', id: 'nx-' + tabs.length, name: tabName(p) + suffix, rule: r, paths: [p], path: p, inScope,
-                      swim: swim && r.t === r.u + 1 && r.u >= S && r.f <= r.u });
+                      swim: expEff(r.ov).swim && r.t === r.u + 1 && r.u >= S && r.f <= r.u });
         });
       });
       return tabs;
@@ -9197,10 +9277,12 @@
         return i < 0 ? '' : c.slice(i + 1);
       };
     }
-    function expCodeOfNow() {
-      const s = expSettings, start = parseInt($('expCodeStart').value, 10);
-      return s.showCodes ? expBuildCodeOf(s.codeMode, Number.isFinite(start) ? start : 1) : null;
+    // The code builder whether or not codes are shown (a rule can switch them on)
+    function expCodeFnAny() {
+      const start = parseInt($('expCodeStart').value, 10);
+      return expBuildCodeOf(expSettings.codeMode, Number.isFinite(start) ? start : 1);
     }
+    function expCodeOfNow() { return expSettings.showCodes ? expCodeFnAny() : null; }
 
     function expDefaultCodeStart() {
       const n = tree[Object.keys(tree)[0]];
@@ -9240,42 +9322,50 @@
     // built from index `from` (the preview only needs one).
     function expBuildItems(limit, from) {
       const s = expSettings;
-      const orientations = {}, arrowLevels = [];
-      Object.keys(s.levels).forEach(l => {
-        orientations[l] = s.levels[l].o;
-        if (s.levels[l].a) arrowLevels.push(Number(l));
-      });
       const codeOf = expCodeOfNow();
       const specs = expDiagramSpecs();
       const at = from || 0;
       const items = [];
       const keep = expParentLvls();
+      let codeAny = null;
       (limit ? specs.slice(at, at + limit) : specs).forEach(spec => {
         const names = spec.tab ? { base: spec.name, title: spec.name } : expSpecName(spec, codeOf);
+        // This diagram's own settings: global ones plus its rule's / process's overrides
+        const eff = expEff(spec.rule ? spec.rule.ov : spec.ov);
+        const orientations = {}, arrowLevels = [];
+        Object.keys(eff.levels).forEach(l => {
+          orientations[l] = eff.levels[l].o;
+          if (eff.levels[l].a) arrowLevels.push(Number(l));
+        });
+        const dir = eff.direction === 'tb' ? 'tb' : 'lr';
+        let dCode;
+        if (eff.showCodes) dCode = codeOf || codeAny || (codeAny = expCodeFnAny());
         let result;
-        if (spec.tab && !spec.swim) {
-          // A tab: the levels of its rule, in line with the ticked processes
-          const v = expTabTree(spec);
-          result = buildSvgString([], EXP_MAX_LEVEL, orientations, {
-            rootNodes: v.nodes, depthLevels: v.depthLevels, arrowLevels, showCodes: s.showCodes, codeOwnLine: s.codePos === 'line',
-            direction: s.direction === 'tb' ? 'tb' : 'lr', codeOf: codeOf || undefined,
-          });
-        } else if (spec.swim) {
-          const path = spec.paths[0];
-          result = buildSwimlaneSvg(path, {
-            laneField: s.laneField, direction: s.direction === 'tb' ? 'tb' : 'lr',
-            showCodes: s.showCodes, codeOwnLine: s.codePos === 'line', codeOf: codeOf || undefined,
-            parentChain: expParentChain(path).filter(c => spec.tab ? c.abs >= spec.rule.f : keep.includes(c.abs)),
-          });
-        } else {
-          const v = expVirtualTree(spec.paths);
-          result = buildSvgString([], EXP_MAX_LEVEL, orientations, {
-            rootNodes: v.nodes, depthLevels: v.depthLevels,
-            arrowLevels, showCodes: s.showCodes, codeOwnLine: s.codePos === 'line',
-            direction: s.direction === 'tb' ? 'tb' : 'lr',
-            codeOf: codeOf || undefined,
-          });
-        }
+        expFlowOv = eff.flowStyle;
+        try {
+          if (spec.tab && !spec.swim) {
+            // A tab: the levels of its rule, in line with the ticked processes
+            const v = expTabTree(spec);
+            result = buildSvgString([], EXP_MAX_LEVEL, orientations, {
+              rootNodes: v.nodes, depthLevels: v.depthLevels, arrowLevels, showCodes: eff.showCodes, codeOwnLine: s.codePos === 'line',
+              direction: dir, codeOf: dCode,
+            });
+          } else if (spec.swim) {
+            const path = spec.paths[0];
+            result = buildSwimlaneSvg(path, {
+              laneField: eff.laneField, direction: dir,
+              showCodes: eff.showCodes, codeOwnLine: s.codePos === 'line', codeOf: dCode,
+              parentChain: expParentChain(path).filter(c => spec.tab ? c.abs >= spec.rule.f : keep.includes(c.abs)),
+            });
+          } else {
+            const v = expVirtualTree(spec.paths);
+            result = buildSvgString([], EXP_MAX_LEVEL, orientations, {
+              rootNodes: v.nodes, depthLevels: v.depthLevels,
+              arrowLevels, showCodes: eff.showCodes, codeOwnLine: s.codePos === 'line',
+              direction: dir, codeOf: dCode,
+            });
+          }
+        } finally { expFlowOv = null; }
         if (result) items.push(Object.assign({ result, spec }, names));
       });
       return { items, total: specs.length };
@@ -9982,7 +10072,10 @@
       list.innerHTML = '';
       $('expProcCount').textContent = 'Processes · ' + all.filter(on).length + ' of ' + all.length;
       if (!all.length) { list.innerHTML = '<div class="exp-proc-empty">No processes at this level</div>'; return; }
+      // One file per process (or swimlanes): each process can get its own layout
+      const perProc = expSwimOn() || expFilesMode() === 'each';
       const item = (p, inGroup) => {
+        const frag = document.createDocumentFragment();
         const lab = document.createElement('label');
         lab.className = 'exp-proc-item' + (inGroup ? ' in-group' : '');
         lab.title = p.join(' › ');
@@ -9991,7 +10084,20 @@
         cb.addEventListener('change', () => expToggle([p], cb.checked));
         const sp = document.createElement('span'); sp.textContent = p[p.length - 1];
         lab.appendChild(cb); lab.appendChild(sp);
-        return lab;
+        frag.appendChild(lab);
+        if (perProc) {
+          const id = 'p' + expKey(p), ov = expProcOv(p);
+          lab.appendChild(expOvButton(id, ov, expBuildProcList));
+          if (expOvOpen.has(id)) {
+            const wrap = document.createElement('div'); wrap.className = 'exp-proc-ov';
+            wrap.appendChild(expOvEditor(ov, expShownLevels(), nv => {
+              if (expOvEmpty(nv)) delete expSettings.procOv[expKey(p)]; else expSettings.procOv[expKey(p)] = nv;
+              expChanged();
+            }));
+            frag.appendChild(wrap);
+          }
+        }
+        return frag;
       };
       if (expStart() === 1) all.forEach(p => list.appendChild(item(p, false)));
       else {
@@ -10015,6 +10121,7 @@
           g.paths.forEach(p => list.appendChild(item(p, true)));
         });
       }
+      list.style.maxHeight = list.querySelector('.exp-proc-ov') ? '480px' : '';
       list.scrollTop = scroll;
     }
 
@@ -10039,6 +10146,89 @@
       }
     }
 
+    // ── Per-rule / per-process layout overrides ──
+    // The panel is the same for a tab rule and for a process: every choice
+    // starts at "Same as global" and can be set for just this one.
+    const expOvOpen = new Set();
+    const expOvCount = ov => !ov ? 0 : Object.keys(ov).filter(k => k !== 'lv').length +
+      Object.keys(ov.lv || {}).reduce((n, l) => n + Object.keys(ov.lv[l]).length, 0);
+    function expOvButton(id, ov, onToggle) {
+      const b = document.createElement('button');
+      const n = expOvCount(ov), open = expOvOpen.has(id);
+      b.type = 'button'; b.className = 'exp-ov-btn' + (n ? ' custom' : '');
+      b.textContent = 'Layout' + (n ? ' · ' + n + ' own' : '') + (open ? ' \u25B4' : ' \u25BE');
+      b.title = 'Own flow direction, arrows, layout and codes for this one (everything else follows the global View settings)';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (expOvOpen.has(id)) expOvOpen.delete(id); else expOvOpen.add(id);
+        onToggle();
+      });
+      return b;
+    }
+    // `levels`: the levels this diagram draws; `save(ov)` stores the new override
+    function expOvEditor(ov, levels, save) {
+      ov = ov || {};
+      const s = expSettings, eff = expEff(ov), box = document.createElement('div');
+      box.className = 'exp-ov';
+      const put = (k, v) => { const n = Object.assign({}, ov); if (v === '') delete n[k]; else n[k] = v; save(expCleanOv(n)); };
+      const row = (label, opts, cur, glob, onPick) => {
+        const k = document.createElement('span'); k.textContent = label;
+        const sel = document.createElement('select');
+        sel.className = 'exp-opt-input'; sel.setAttribute('aria-label', label);
+        const gl = (opts.find(o => o[0] === glob) || [0, glob])[1];
+        sel.innerHTML = '<option value="">Same as global (' + escHtml(gl) + ')</option>' +
+          opts.map(([v, t]) => '<option value="' + escHtml(v) + '">' + escHtml(t) + '</option>').join('');
+        sel.value = cur || '';
+        sel.addEventListener('change', () => onPick(sel.value));
+        box.appendChild(k); box.appendChild(sel);
+      };
+      row('Flow', [['lr', 'Left to right'], ['tb', 'Top to bottom']], ov.direction, s.direction, v => put('direction', v));
+      row('Parallel steps', [['graph', 'Graph'], ['linear', 'Linear']], ov.flowStyle, s.flowStyle, v => put('flowStyle', v));
+      if (expSwimFmtOk()) {
+        row('Layout', [['standard', 'Standard'], ['swimlane', 'Swimlanes']], ov.layout, s.layout, v => put('layout', v));
+        if (eff.swim) row('Lanes by', EXP_LANE_FIELDS, ov.laneField, s.laneField, v => put('laneField', v));
+      }
+      row('Codes', [['on', 'Show'], ['off', 'Hide']], ov.codes, s.showCodes ? 'on' : 'off', v => put('codes', v));
+      if (eff.swim) {
+        const h = document.createElement('div'); h.className = 'exp-ov-hint';
+        h.textContent = 'Swimlanes show one process with the steps one level below it. Orientation and arrows per level do not apply.';
+        box.appendChild(h);
+      } else {
+        const tb = eff.direction === 'tb';
+        levels.forEach(l => {
+          const g = s.levels[l], own = (ov.lv && ov.lv[l]) || {};
+          const k = document.createElement('span'); k.textContent = 'L' + l;
+          const wrap = document.createElement('span'); wrap.className = 'exp-ov-lv';
+          const mk = (label, opts, cur, glob, key) => {
+            const sel = document.createElement('select');
+            sel.className = 'exp-opt-input'; sel.setAttribute('aria-label', label + ' L' + l);
+            const gl = (opts.find(o => o[0] === glob) || [0, glob])[1];
+            sel.innerHTML = '<option value="">' + escHtml(label) + ': as global (' + escHtml(gl) + ')</option>' +
+              opts.map(([v, t]) => '<option value="' + v + '">' + escHtml(label) + ': ' + escHtml(t) + '</option>').join('');
+            sel.value = cur;
+            sel.addEventListener('change', () => {
+              const lv = Object.assign({}, ov.lv), x = Object.assign({}, lv[l]);
+              if (sel.value === '') delete x[key]; else x[key] = key === 'a' ? sel.value === 'on' : sel.value;
+              lv[l] = x; save(expCleanOv(Object.assign({}, ov, { lv })));
+            });
+            wrap.appendChild(sel);
+          };
+          const hv = [['h', tb ? 'Vertical' : 'Horizontal'], ['v', tb ? 'Horizontal' : 'Vertical']];
+          mk('Orientation', hv, own.o || '', g.o, 'o');
+          mk('Arrows', [['on', 'On'], ['off', 'Off']], own.a === undefined ? '' : own.a ? 'on' : 'off', g.a ? 'on' : 'off', 'a');
+          box.appendChild(k); box.appendChild(wrap);
+        });
+      }
+      if (expOvCount(ov)) {
+        const r = document.createElement('button');
+        r.type = 'button'; r.className = 'exp-link exp-ov-reset'; r.textContent = 'Reset to global';
+        r.addEventListener('click', () => save({}));
+        box.appendChild(r);
+      }
+      return box;
+    }
+
     // ── Tab rules (draw.io and HTML, all tabs in one file) ──
     function expBuildTabRules() {
       const box = $('expTabRules'), rules = expSettings.tabRules;
@@ -10053,7 +10243,7 @@
         return el;
       };
       const lvls = from => { const o = []; for (let l = from; l <= EXP_MAX_LEVEL; l++) o.push([l, 'L' + l]); return o; };
-      const set = (i, r) => { rules[i] = expCleanRules([r])[0]; expPvIndex = 0; expChanged(); };
+      const set = (i, r) => { rules[i] = expCleanRules([Object.assign({ ov: rules[i].ov }, r)])[0]; expPvIndex = 0; expChanged(); };
       rules.forEach((r, i) => {
         const row = document.createElement('div');
         row.className = 'exp-tab-rule';
@@ -10075,11 +10265,23 @@
           b.addEventListener('click', fn);
           tools.appendChild(b);
         };
-        const move = d => { const [x] = rules.splice(i, 1); rules.splice(i + d, 0, x); expPvIndex = 0; expChanged(); };
+        const ovId = 'r' + i;
+        const move = d => { const [x] = rules.splice(i, 1); rules.splice(i + d, 0, x); expOvOpen.clear(); expPvIndex = 0; expChanged(); };
         tool('\u2191', 'Move up', i === 0, () => move(-1));
         tool('\u2193', 'Move down', i === rules.length - 1, () => move(1));
-        tool('\u00d7', 'Remove this rule', rules.length === 1, () => { rules.splice(i, 1); expPvIndex = 0; expChanged(); });
+        tool('\u00d7', 'Remove this rule', rules.length === 1, () => { rules.splice(i, 1); expOvOpen.clear(); expPvIndex = 0; expChanged(); });
+        row.appendChild(expOvButton(ovId, r.ov, expBuildTabRules));
         row.appendChild(tools);
+        if (expOvOpen.has(ovId)) {
+          const lv = []; for (let l = r.f; l <= r.t; l++) lv.push(l);
+          const ed = expOvEditor(r.ov, lv, ov => { if (expOvEmpty(ov)) delete rules[i].ov; else rules[i].ov = ov; expChanged(); });
+          if (expEff(r.ov).swim) {
+            const h = document.createElement('div'); h.className = 'exp-ov-hint';
+            h.textContent = 'Swimlanes only apply to a tab for one process that shows just the level below it (e.g. Each L2, L2\u2013L3). Other tabs stay standard.';
+            ed.insertBefore(h, ed.querySelector('.exp-ov-hint'));
+          }
+          row.appendChild(ed);
+        }
         box.appendChild(row);
       });
       // Saved sets
