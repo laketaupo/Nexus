@@ -9204,7 +9204,7 @@
       checked.forEach(p => { for (let i = 1; i <= p.length; i++) up.add(expKey(p.slice(0, i))); });
       const inScope = q => up.has(expKey(q)) || (q.length > S && chk.has(expKey(q.slice(0, S))));
       const codeOf = expCodeOfNow() || expBuildCodeOf('data', expDefaultCodeStart());
-      const tabName = p => { const c = codeOf(p); return (c ? c + ' ' : '') + p[p.length - 1]; };
+      const tabName = p => { const c = codeOf(p); return (c ? c + ' - ' : '') + p[p.length - 1]; };
       const rules = expSettings.tabRules, perUnit = {};
       rules.forEach(r => { perUnit[r.u] = (perUnit[r.u] || 0) + 1; });
       const tabs = [];
@@ -9342,23 +9342,23 @@
       if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i.test(t)) t = '_' + t;
       return t || 'export';
     }
-    // File name for a diagram: "S&OP - 1.2 Demand review". Capped so the full path
-    // stays under the Windows limit: when the parent chain makes it too long the
-    // parents are dropped (nearest first kept) and finally the last name is cut,
-    // always keeping the code in front. `reserve` = length of the suffix added later.
+    // File name for a diagram: "1.2.1 - Demand review - S&OP". Always starts with the
+    // process code, " - " and the process name (codes are used even when they are
+    // hidden in the diagram). Capped so the full path stays under the Windows limit:
+    // parents are appended (nearest first) only while they still fit; if code and
+    // name alone are too long the name is cut. `reserve` = length of the suffix added later.
     function expFileBase(path, codeOf, reserve) {
       if (!path.length) return 'All processes';
       const max = EXP_NAME_MAX - (reserve || 0);
-      const code = codeOf ? codeOf(path) : '';
-      const last = (code ? sanitizeFileName(code) + ' ' : '') + sanitizeFileName(path[path.length - 1]);
-      const parents = path.slice(0, -1).map(x => sanitizeFileName(x, 30));
-      let name = last;
-      for (let i = parents.length - 1; i >= 0; i--) {
-        const next = parents[i] + ' - ' + name;
+      const code = (codeOf || expCodeFnAny())(path);
+      const head = code ? sanitizeFileName(code) + ' - ' : '';
+      let name = head + sanitizeFileName(path[path.length - 1], Math.max(10, max - head.length));
+      for (let i = path.length - 2; i >= 0; i--) {
+        const next = name + ' - ' + sanitizeFileName(path[i], 30);
         if (next.length > max) break;
         name = next;
       }
-      return name.length > max ? sanitizeFileName(name, max) : name;
+      return name;
     }
     // File name and title of one diagram
     function expSpecName(spec, codeOf) {
