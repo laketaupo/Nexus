@@ -1250,18 +1250,50 @@
     .exp-tab-rule .exp-tab-tools button { background: none; border: none; color: var(--txt4); cursor: pointer; font-size: .85rem; padding: .05rem .3rem; border-radius: 5px; }
     .exp-tab-rule .exp-tab-tools button:hover:not(:disabled) { background: var(--bdr-xs); color: var(--txt); }
     .exp-tab-rule .exp-tab-tools button:disabled { opacity: .3; cursor: default; }
-    .exp-ov-btn { background: none; border: 1px solid var(--bdr-s); color: var(--txt3); cursor: pointer; font-size: .72rem; padding: .08rem .45rem; border-radius: 999px; white-space: nowrap; }
-    .exp-ov-btn:hover { border-color: var(--acc); color: var(--acc-t); }
-    .exp-ov-btn.custom { border-color: var(--acc); color: var(--acc-t); }
-    .exp-proc-item .exp-ov-btn { margin-left: auto; flex: none; }
-    .exp-ov { flex: 1 0 100%; display: grid; grid-template-columns: max-content 1fr; gap: .3rem .6rem; align-items: center;
-      font-size: .78rem; color: var(--txt3); border-top: 1px dashed var(--bdr-s); margin-top: .15rem; padding: .45rem .1rem .2rem; cursor: default; }
-    .exp-proc-ov { margin: .1rem .65rem .35rem 1.4rem; border: 1px solid var(--bdr-s); border-radius: 8px; background: var(--surf2); padding: .3rem .55rem; }
-    .exp-proc-ov .exp-ov { border-top: none; margin: 0; padding: .1rem 0; }
-    .exp-ov select { width: auto; max-width: 100%; }
-    .exp-ov .exp-ov-lv { display: inline-flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
-    .exp-ov .exp-ov-hint { grid-column: 1 / -1; font-size: .72rem; color: var(--txt4); }
-    .exp-ov .exp-ov-reset { grid-column: 1 / -1; justify-self: start; }
+    .exp-tab-rule .exp-tab-view { flex: 1 0 100%; padding-left: 1.5rem; }
+    .exp-ov-chip { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-width: 0; cursor: pointer;
+      background: none; border: 1px dashed var(--bdr-s); color: var(--txt4); font-size: .74rem; padding: .14rem .55rem; border-radius: 999px; }
+    .exp-ov-chip .exp-ov-chip-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .exp-ov-chip .exp-ov-chip-edit { color: var(--acc); flex: none; }
+    .exp-ov-chip:hover { border-color: var(--acc); color: var(--txt2); }
+    .exp-ov-chip:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+    .exp-ov-chip.custom { border-style: solid; border-color: var(--acc); background: var(--acc-10); color: var(--acc-t); font-weight: 600; }
+    .exp-ov-chip.custom::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); flex: none; }
+    .exp-ov-chip.custom .exp-ov-chip-edit { font-weight: 400; }
+    .exp-ov-chip.compact { margin-left: auto; flex: 0 1 auto; max-width: 58%; }
+    .exp-ov-chip.compact:not(.custom) .exp-ov-chip-edit { display: none; }
+    .exp-proc-item.has-ov .exp-ov-chip.compact:not(.custom) { opacity: .75; }
+    .exp-proc-item.has-ov:hover .exp-ov-chip.compact:not(.custom) { opacity: 1; }
+    .exp-proc-item.has-ov:hover .exp-ov-chip.compact:not(.custom) .exp-ov-chip-edit { display: inline; }
+    /* The own-view panel takes the place of the settings column */
+    #exportModal.ov-editing .exp-main > .exp-body { display: none; }
+    #exportModal.pv-expanded .exp-ovpanel { display: none !important; }
+    .exp-ovpanel { display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; min-height: 0; margin: 0 -.4rem; padding: 0 .4rem .4rem; }
+    .exp-ovp-head { display: flex; flex-direction: column; gap: .45rem; }
+    .exp-ovp-back { align-self: flex-start; background: none; border: none; padding: .1rem 0; color: var(--acc); font-size: .8rem; cursor: pointer; }
+    .exp-ovp-back:hover { text-decoration: underline; }
+    .exp-ovp-title { display: flex; flex-direction: column; gap: .1rem; }
+    .exp-ovp-name { font-size: .98rem; font-weight: 700; color: var(--txt); }
+    .exp-ovp-sub { font-size: .8rem; color: var(--txt3); }
+    .exp-ovp-sec { display: flex; flex-direction: column; gap: .55rem; border-top: 1px solid var(--bdr-xs); padding-top: .8rem; }
+    .exp-ovp-sechead { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--txt3); }
+    .exp-ovp-grid { display: grid; grid-template-columns: 7.2rem 1fr; gap: .55rem .8rem; align-items: center; }
+    .exp-ovp-k { font-size: .82rem; color: var(--txt3); display: flex; flex-direction: column; gap: .05rem; position: relative; }
+    .exp-ovp-k.own { color: var(--acc-t); font-weight: 600; padding-left: .7rem; }
+    .exp-ovp-k.own::before { content: ''; position: absolute; left: 0; top: .42rem; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+    .exp-ovp-glob { font-size: .7rem; font-weight: 400; color: var(--txt4); }
+    .exp-ovp-ctl { display: flex; align-items: center; gap: .4rem; min-width: 0; }
+    .exp-ovp-ctl select { width: auto; max-width: 100%; }
+    .exp-seg.inherit button.active { background: var(--bdr-xs); color: var(--txt); font-weight: 600; }
+    .exp-ov-note { background: var(--acc-10); border-radius: 6px; padding: .35rem .6rem; color: var(--txt3); }
+    .exp-ovp-undo { background: none; border: 1px solid transparent; color: var(--txt4); cursor: pointer; font-size: .9rem; line-height: 1; padding: .2rem .35rem; border-radius: 6px; }
+    .exp-ovp-undo:hover { color: var(--acc-t); border-color: var(--bdr-s); }
+    .exp-ovp-lvgrid { display: grid; grid-template-columns: 3rem auto auto 1fr; gap: .4rem .6rem; align-items: center; justify-items: start; }
+    .exp-ovp-lvhead { font-size: .7rem; color: var(--txt4); }
+    .exp-ovp-warn { font-size: .76rem; line-height: 1.45; color: var(--txt2); background: var(--surf2); border-left: 3px solid #d4a72c; border-radius: 4px; padding: .4rem .6rem; }
+    .exp-ovp-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: auto; border-top: 1px solid var(--bdr-xs); padding-top: .7rem; }
+    .exp-ovp-foot .exp-link:disabled { color: var(--txt4); cursor: default; text-decoration: none; }
+    .exp-ovp-done { background: var(--acc); color: #fff; border-color: var(--acc); }
     .exp-tab-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
     .exp-tabset-save { display: inline-flex; align-items: center; gap: .5rem; }
     .exp-tabset-save input { width: 11.5rem; }
@@ -3019,6 +3051,7 @@
           <!-- 3. View -->
           <div class="exp-block" data-hide-types="dashboard">
             <div class="exp-block-head"><span class="exp-step">3</span>View</div>
+            <div class="exp-hint exp-ov-note" id="expOvNote" hidden></div>
             <div class="exp-grid">
               <span class="exp-k">Flow</span>
               <div class="exp-seg" data-key="direction" title="Which way the process steps run"><button type="button" data-v="lr">Left to right</button><button type="button" data-v="tb">Top to bottom</button></div>
@@ -3071,6 +3104,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Own view of one tab rule or process (replaces the settings column while open) -->
+        <div class="exp-ovpanel" id="expOvPanel" hidden aria-label="Own view"></div>
 
         <div class="exp-preview-pane">
           <button type="button" id="expPvExpand" class="exp-pv-expand" aria-pressed="false" title="Enlarge the preview (Esc to go back)">
@@ -10086,16 +10122,8 @@
         lab.appendChild(cb); lab.appendChild(sp);
         frag.appendChild(lab);
         if (perProc) {
-          const id = 'p' + expKey(p), ov = expProcOv(p);
-          lab.appendChild(expOvButton(id, ov, expBuildProcList));
-          if (expOvOpen.has(id)) {
-            const wrap = document.createElement('div'); wrap.className = 'exp-proc-ov';
-            wrap.appendChild(expOvEditor(ov, expShownLevels(), nv => {
-              if (expOvEmpty(nv)) delete expSettings.procOv[expKey(p)]; else expSettings.procOv[expKey(p)] = nv;
-              expChanged();
-            }));
-            frag.appendChild(wrap);
-          }
+          lab.classList.add('has-ov');
+          lab.appendChild(expOvChip(expProcOv(p), { kind: 'proc', key: expKey(p) }, true));
         }
         return frag;
       };
@@ -10121,7 +10149,6 @@
           g.paths.forEach(p => list.appendChild(item(p, true)));
         });
       }
-      list.style.maxHeight = list.querySelector('.exp-proc-ov') ? '480px' : '';
       list.scrollTop = scroll;
     }
 
@@ -10146,87 +10173,267 @@
       }
     }
 
-    // ── Per-rule / per-process layout overrides ──
-    // The panel is the same for a tab rule and for a process: every choice
-    // starts at "Same as global" and can be set for just this one.
-    const expOvOpen = new Set();
+    // ── Own view per tab rule / per process ──
+    // A tab rule (draw.io / HTML tabs) or a process (one file per process,
+    // swimlanes) can change some View options just for itself. Its row shows
+    // a chip with what it changes ("Same view as global" when nothing); the
+    // chip opens a panel in place of the settings column, while the preview
+    // on the right shows that rule's (or process's) diagram. In the panel the
+    // option in effect is highlighted; options that differ from global get a
+    // dot and a ↺ to undo them. Picking the global value removes the override.
+    let expOvEdit = null;   // null | { kind: 'rule', i } | { kind: 'proc', key }
+    let expOvBodyScroll = 0;
     const expOvCount = ov => !ov ? 0 : Object.keys(ov).filter(k => k !== 'lv').length +
       Object.keys(ov.lv || {}).reduce((n, l) => n + Object.keys(ov.lv[l]).length, 0);
-    function expOvButton(id, ov, onToggle) {
-      const b = document.createElement('button');
-      const n = expOvCount(ov), open = expOvOpen.has(id);
-      b.type = 'button'; b.className = 'exp-ov-btn' + (n ? ' custom' : '');
-      b.textContent = 'Layout' + (n ? ' · ' + n + ' own' : '') + (open ? ' \u25B4' : ' \u25BE');
-      b.title = 'Own flow direction, arrows, layout and codes for this one (everything else follows the global View settings)';
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.addEventListener('click', e => {
-        e.preventDefault(); e.stopPropagation();
-        if (expOvOpen.has(id)) expOvOpen.delete(id); else expOvOpen.add(id);
-        onToggle();
+    const expLaneLabel = f => { const x = EXP_LANE_FIELDS.find(([k]) => k === f); return x ? x[1].replace(/\s*\(.*\)$/, '') : f; };
+    // Box orientation as the user sees it: 'h' runs along the flow
+    const expOrientLabel = (o, dir) => (o === 'h') === (dir !== 'tb') ? 'Horizontal' : 'Vertical';
+    // Short words for what an override changes, e.g. ["Top to bottom", "Swimlanes"]
+    function expOvSummary(ov) {
+      if (expOvEmpty(ov)) return [];
+      const eff = expEff(ov), out = [];
+      if (ov.direction) out.push(ov.direction === 'tb' ? 'Top to bottom' : 'Left to right');
+      if (ov.flowStyle) out.push(ov.flowStyle === 'linear' ? 'Linear' : 'Graph');
+      if (ov.layout) out.push(ov.layout === 'swimlane' ? 'Swimlanes' : 'Standard');
+      if (ov.laneField) out.push('Lanes: ' + expLaneLabel(ov.laneField));
+      if (ov.codes) out.push(ov.codes === 'on' ? 'Codes on' : 'Codes off');
+      Object.keys(ov.lv || {}).sort().forEach(l => {
+        const x = ov.lv[l];
+        if (x.o) out.push('L' + l + ' ' + expOrientLabel(x.o, eff.direction).toLowerCase());
+        if (x.a !== undefined) out.push('L' + l + (x.a ? ' arrows' : ' no arrows'));
       });
+      return out;
+    }
+    // The chip on a rule or process row
+    function expOvChip(ov, target, compact) {
+      const b = document.createElement('button'), sum = expOvSummary(ov);
+      b.type = 'button';
+      b.className = 'exp-ov-chip' + (sum.length ? ' custom' : '') + (compact ? ' compact' : '');
+      const txt = document.createElement('span'); txt.className = 'exp-ov-chip-txt';
+      if (sum.length) {
+        const shown = sum.slice(0, compact ? 2 : 3).join(' · ') + (sum.length > (compact ? 2 : 3) ? ' · +' + (sum.length - (compact ? 2 : 3)) : '');
+        txt.textContent = (compact ? '' : 'Own view: ') + shown;
+        b.title = 'Own view: ' + sum.join(', ') + '. Everything else follows the global View settings. Click to change.';
+      } else {
+        txt.textContent = compact ? 'Global view' : 'Same view as global';
+        b.title = 'Uses the global View settings. Click to give this one its own flow, layout, codes or level settings.';
+      }
+      const ed = document.createElement('span'); ed.className = 'exp-ov-chip-edit'; ed.textContent = sum.length ? 'Edit' : 'Change';
+      b.appendChild(txt); b.appendChild(ed);
+      b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); expOvOpenPanel(target); });
       return b;
     }
-    // `levels`: the levels this diagram draws; `save(ov)` stores the new override
-    function expOvEditor(ov, levels, save) {
-      ov = ov || {};
-      const s = expSettings, eff = expEff(ov), box = document.createElement('div');
-      box.className = 'exp-ov';
-      const put = (k, v) => { const n = Object.assign({}, ov); if (v === '') delete n[k]; else n[k] = v; save(expCleanOv(n)); };
-      const row = (label, opts, cur, glob, onPick) => {
-        const k = document.createElement('span'); k.textContent = label;
-        const sel = document.createElement('select');
-        sel.className = 'exp-opt-input'; sel.setAttribute('aria-label', label);
-        const gl = (opts.find(o => o[0] === glob) || [0, glob])[1];
-        sel.innerHTML = '<option value="">Same as global (' + escHtml(gl) + ')</option>' +
-          opts.map(([v, t]) => '<option value="' + escHtml(v) + '">' + escHtml(t) + '</option>').join('');
-        sel.value = cur || '';
-        sel.addEventListener('change', () => onPick(sel.value));
-        box.appendChild(k); box.appendChild(sel);
+
+    // What the panel edits: label, override, levels, save, and its diagrams
+    function expOvTarget() {
+      const t = expOvEdit;
+      if (!t) return null;
+      if (t.kind === 'rule') {
+        const rules = expSettings.tabRules, r = rules[t.i];
+        if (!r || !expTabsOn()) return null;
+        const unit = (EXP_TAB_UNITS.find(([u]) => u === r.u) || [0, ''])[1];
+        const lv = []; for (let l = r.f; l <= r.t; l++) lv.push(l);
+        const swimOk = r.u >= expStart() && r.t === r.u + 1 && r.f <= r.u;
+        return {
+          title: 'Tab rule ' + (t.i + 1), sub: unit + ' · ' + expRuleRange(r), ov: r.ov || {}, levels: lv, swimOk,
+          swimWhy: 'Swimlanes need a tab per process that shows only the level below it, such as Each L2 with L2–L3. This rule’s tabs stay standard.',
+          save: ov => { if (expOvEmpty(ov)) delete r.ov; else r.ov = ov; },
+          match: sp => sp.rule === r,
+        };
+      }
+      const p = t.key.split('\u001f');
+      if (!(expSwimOn() || expFilesMode() === 'each') || !expPathsAt(expStart()).some(q => expKey(q) === t.key)) return null;
+      const n = expNodeAt(p), kids = !!(n && Object.keys(n._children).length);
+      return {
+        title: p[p.length - 1], sub: p.length > 1 ? p.slice(0, -1).join(' › ') : 'Its own file', ov: expProcOv(p) || {},
+        levels: expShownLevels(), swimOk: kids,
+        swimWhy: 'This process has no steps below it, so it cannot be drawn in swimlanes.',
+        save: ov => { if (expOvEmpty(ov)) delete expSettings.procOv[t.key]; else expSettings.procOv[t.key] = ov; },
+        match: sp => !sp.rule && sp.paths && sp.paths.length === 1 && expKey(sp.paths[0]) === t.key,
       };
-      row('Flow', [['lr', 'Left to right'], ['tb', 'Top to bottom']], ov.direction, s.direction, v => put('direction', v));
-      row('Parallel steps', [['graph', 'Graph'], ['linear', 'Linear']], ov.flowStyle, s.flowStyle, v => put('flowStyle', v));
-      if (expSwimFmtOk()) {
-        row('Layout', [['standard', 'Standard'], ['swimlane', 'Swimlanes']], ov.layout, s.layout, v => put('layout', v));
-        if (eff.swim) row('Lanes by', EXP_LANE_FIELDS, ov.laneField, s.laneField, v => put('laneField', v));
+    }
+    // Point the preview at the first diagram of what the panel edits
+    function expOvAimPreview(tg) {
+      const i = expDiagramSpecs().findIndex(tg.match);
+      if (i >= 0) expPvIndex = i;
+    }
+    function expOvOpenPanel(target) {
+      expOvEdit = target;
+      const body = exportModal.querySelector('.exp-body');
+      if (!exportModal.classList.contains('ov-editing')) expOvBodyScroll = body.scrollTop;
+      const tg = expOvTarget();
+      if (!tg) { expOvEdit = null; return; }
+      expOvAimPreview(tg);
+      exportModal.classList.add('ov-editing');
+      $('expOvPanel').hidden = false;
+      expBuildOvPanel();
+      expSchedulePreview();
+      $('expOvPanel').scrollTop = 0;
+      const back = $('expOvPanel').querySelector('.exp-ovp-back');
+      if (back) back.focus();
+    }
+    function expOvClosePanel() {
+      if (!expOvEdit) return;
+      expOvEdit = null;
+      exportModal.classList.remove('ov-editing');
+      $('expOvPanel').hidden = true;
+      $('expOvPanel').innerHTML = '';
+      expRefresh();
+      exportModal.querySelector('.exp-body').scrollTop = expOvBodyScroll;
+    }
+
+    // Under View: say when some rules or processes have their own view
+    function expSyncOvNote() {
+      const note = $('expOvNote');
+      let n = 0, what = '';
+      if (expType() !== 'dashboard' && expTabsOn()) { n = expSettings.tabRules.filter(r => !expOvEmpty(r.ov)).length; what = n === 1 ? 'tab rule has' : 'tab rules have'; }
+      else if (expType() !== 'dashboard' && (expSwimOn() || expFilesMode() === 'each')) {
+        const keys = new Set(expChecked().map(expKey));
+        n = Object.keys(expSettings.procOv).filter(k => keys.has(k)).length; what = n === 1 ? 'process has' : 'processes have';
       }
-      row('Codes', [['on', 'Show'], ['off', 'Hide']], ov.codes, s.showCodes ? 'on' : 'off', v => put('codes', v));
-      if (eff.swim) {
-        const h = document.createElement('div'); h.className = 'exp-ov-hint';
-        h.textContent = 'Swimlanes show one process with the steps one level below it. Orientation and arrows per level do not apply.';
-        box.appendChild(h);
+      note.hidden = !n;
+      note.textContent = n ? n + ' ' + what + ' an own view (marked \u25cf above). These settings apply to everything else.' : '';
+    }
+
+    function expBuildOvPanel() {
+      const panel = $('expOvPanel'), tg = expOvTarget();
+      if (!tg) { if (expOvEdit) { expOvEdit = null; exportModal.classList.remove('ov-editing'); panel.hidden = true; panel.innerHTML = ''; } return; }
+      const keepScroll = panel.scrollTop;
+      const s = expSettings, ov = tg.ov, eff = expEff(ov);
+      const swimShown = expSwimFmtOk() && (tg.swimOk || ov.layout);
+      const swimApplies = eff.swim && tg.swimOk;
+      const save = nv => { tg.save(expCleanOv(nv)); expOvAimPreview(tg); expChanged(); };
+      const put = (k, v) => { const n = Object.assign({}, ov); if (v === null) delete n[k]; else n[k] = v; save(n); };
+      const putLv = (l, k, v) => {
+        const lv = Object.assign({}, ov.lv), x = Object.assign({}, lv[l]);
+        if (v === null) delete x[k]; else x[k] = v;
+        lv[l] = x; save(Object.assign({}, ov, { lv }));
+      };
+      panel.innerHTML = '';
+      const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+      // Header
+      const head = el('div', 'exp-ovp-head');
+      const back = el('button', 'exp-ovp-back', '← Back to all settings');
+      back.type = 'button'; back.addEventListener('click', expOvClosePanel);
+      head.appendChild(back);
+      const t = el('div', 'exp-ovp-title');
+      t.appendChild(el('span', 'exp-ovp-name', 'Own view · ' + tg.title));
+      t.appendChild(el('span', 'exp-ovp-sub', tg.sub));
+      head.appendChild(t);
+      head.appendChild(el('div', 'exp-hint', 'Only change what should differ here; the rest follows the global View settings (step 3). The preview shows this ' + (expOvEdit.kind === 'rule' ? 'rule’s first tab.' : 'process.')));
+      panel.appendChild(head);
+
+      // One option: segmented buttons; the global value is labelled
+      const optRow = (grid, label, opts, cur, glob, onPick) => {
+        const own = cur !== undefined && cur !== null && cur !== '';
+        const k = el('span', 'exp-ovp-k' + (own ? ' own' : ''));
+        k.appendChild(el('span', null, label));
+        if (own) k.appendChild(el('span', 'exp-ovp-glob', 'Global: ' + ((opts.find(o => o[0] === glob) || [0, glob])[1])));
+        const ctl = el('div', 'exp-ovp-ctl');
+        const val = own ? cur : glob;
+        if (opts.length > 3) {
+          const sel = el('select', 'exp-opt-input');
+          sel.setAttribute('aria-label', label);
+          sel.innerHTML = opts.map(([v, tx]) => '<option value="' + escHtml(v) + '">' + escHtml(tx) + (v === glob ? ' (global)' : '') + '</option>').join('');
+          sel.value = val;
+          sel.addEventListener('change', () => onPick(sel.value === glob ? null : sel.value));
+          ctl.appendChild(sel);
+        } else {
+          const seg = el('div', 'exp-seg' + (own ? '' : ' inherit'));
+          seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', label);
+          opts.forEach(([v, tx]) => {
+            const bt = el('button', v === val ? 'active' : '', tx);
+            bt.type = 'button';
+            if (v === glob) bt.title = 'The global setting';
+            bt.setAttribute('aria-pressed', v === val ? 'true' : 'false');
+            bt.addEventListener('click', () => onPick(v === glob ? null : v));
+            seg.appendChild(bt);
+          });
+          ctl.appendChild(seg);
+        }
+        const rs = el('button', 'exp-ovp-undo', '↺');
+        rs.type = 'button'; rs.title = 'Back to global (' + ((opts.find(o => o[0] === glob) || [0, glob])[1]) + ')';
+        rs.setAttribute('aria-label', 'Back to global: ' + label);
+        rs.hidden = !own;
+        rs.addEventListener('click', () => onPick(null));
+        ctl.appendChild(rs);
+        grid.appendChild(k); grid.appendChild(ctl);
+      };
+
+      // Diagram
+      const sec1 = el('div', 'exp-ovp-sec');
+      sec1.appendChild(el('div', 'exp-ovp-sechead', 'Diagram'));
+      const g1 = el('div', 'exp-ovp-grid');
+      optRow(g1, 'Flow', [['lr', 'Left to right'], ['tb', 'Top to bottom']], ov.direction, s.direction, v => put('direction', v));
+      optRow(g1, 'Parallel steps', [['graph', 'Graph'], ['linear', 'Linear']], ov.flowStyle, s.flowStyle, v => put('flowStyle', v));
+      if (swimShown) {
+        optRow(g1, 'Layout', [['standard', 'Standard'], ['swimlane', 'Swimlanes']], ov.layout, s.layout, v => put('layout', v));
+        if (eff.swim) {
+          const inData = swimFieldsInData(), lanes = inData.length ? inData.slice() : EXP_LANE_FIELDS.slice();
+          [s.laneField, ov.laneField].forEach(f => { if (f && !lanes.some(([x]) => x === f)) lanes.push(EXP_LANE_FIELDS.find(([x]) => x === f)); });
+          optRow(g1, 'Lanes by', lanes, ov.laneField, s.laneField, v => put('laneField', v));
+        }
+      }
+      optRow(g1, 'Codes', [['on', 'Show'], ['off', 'Hide']], ov.codes, s.showCodes ? 'on' : 'off', v => put('codes', v));
+      sec1.appendChild(g1);
+      if (eff.swim && !tg.swimOk && expSwimFmtOk()) sec1.appendChild(el('div', 'exp-ovp-warn', tg.swimWhy));
+      panel.appendChild(sec1);
+
+      // Levels
+      const sec2 = el('div', 'exp-ovp-sec');
+      sec2.appendChild(el('div', 'exp-ovp-sechead', 'Levels'));
+      if (swimApplies) {
+        sec2.appendChild(el('div', 'exp-hint', 'Swimlanes draw the process with its steps one level below it, so box direction and arrows per level do not apply.'));
       } else {
-        const tb = eff.direction === 'tb';
-        levels.forEach(l => {
-          const g = s.levels[l], own = (ov.lv && ov.lv[l]) || {};
-          const k = document.createElement('span'); k.textContent = 'L' + l;
-          const wrap = document.createElement('span'); wrap.className = 'exp-ov-lv';
-          const mk = (label, opts, cur, glob, key) => {
-            const sel = document.createElement('select');
-            sel.className = 'exp-opt-input'; sel.setAttribute('aria-label', label + ' L' + l);
-            const gl = (opts.find(o => o[0] === glob) || [0, glob])[1];
-            sel.innerHTML = '<option value="">' + escHtml(label) + ': as global (' + escHtml(gl) + ')</option>' +
-              opts.map(([v, t]) => '<option value="' + v + '">' + escHtml(label) + ': ' + escHtml(t) + '</option>').join('');
-            sel.value = cur;
-            sel.addEventListener('change', () => {
-              const lv = Object.assign({}, ov.lv), x = Object.assign({}, lv[l]);
-              if (sel.value === '') delete x[key]; else x[key] = key === 'a' ? sel.value === 'on' : sel.value;
-              lv[l] = x; save(expCleanOv(Object.assign({}, ov, { lv })));
+        const g2 = el('div', 'exp-ovp-lvgrid');
+        ['', 'Boxes', 'Arrows', ''].forEach(h => g2.appendChild(el('span', 'exp-ovp-lvhead', h)));
+        tg.levels.forEach(l => {
+          const g = s.levels[l] || { o: 'h', a: true }, own = (ov.lv && ov.lv[l]) || {};
+          const anyOwn = own.o !== undefined || own.a !== undefined;
+          g2.appendChild(el('span', 'exp-ovp-k' + (anyOwn ? ' own' : ''), 'L' + l));
+          const cell = (opts, cur, glob, key, label) => {
+            const isOwn = cur !== undefined, val = isOwn ? cur : glob;
+            const seg = el('div', 'exp-seg' + (isOwn ? '' : ' inherit'));
+            seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', label + ' L' + l);
+            opts.forEach(([v, tx]) => {
+              const bt = el('button', v === val ? 'active' : '', tx);
+              bt.type = 'button';
+              if (v === glob) bt.title = 'The global setting';
+              bt.setAttribute('aria-pressed', v === val ? 'true' : 'false');
+              bt.addEventListener('click', () => putLv(l, key, v === glob ? null : v));
+              seg.appendChild(bt);
             });
-            wrap.appendChild(sel);
+            g2.appendChild(seg);
           };
-          const hv = [['h', tb ? 'Vertical' : 'Horizontal'], ['v', tb ? 'Horizontal' : 'Vertical']];
-          mk('Orientation', hv, own.o || '', g.o, 'o');
-          mk('Arrows', [['on', 'On'], ['off', 'Off']], own.a === undefined ? '' : own.a ? 'on' : 'off', g.a ? 'on' : 'off', 'a');
-          box.appendChild(k); box.appendChild(wrap);
+          const hv = [['h', expOrientLabel('h', eff.direction)], ['v', expOrientLabel('v', eff.direction)]];
+          if (eff.direction === 'tb') hv.reverse();
+          cell(hv, own.o, g.o, 'o', 'Boxes');
+          cell([[true, 'On'], [false, 'Off']], own.a, !!g.a, 'a', 'Arrows');
+          const rs = el('button', 'exp-ovp-undo', '↺');
+          rs.type = 'button'; rs.title = 'Back to global for L' + l;
+          rs.setAttribute('aria-label', 'Back to global: level ' + l);
+          rs.style.visibility = anyOwn ? '' : 'hidden';
+          rs.addEventListener('click', () => { const lv = Object.assign({}, ov.lv); delete lv[l]; save(Object.assign({}, ov, { lv })); });
+          g2.appendChild(rs);
         });
+        sec2.appendChild(g2);
+        sec2.appendChild(el('div', 'exp-hint', 'Boxes: which way the boxes under a process of this level are placed.'));
       }
-      if (expOvCount(ov)) {
-        const r = document.createElement('button');
-        r.type = 'button'; r.className = 'exp-link exp-ov-reset'; r.textContent = 'Reset to global';
-        r.addEventListener('click', () => save({}));
-        box.appendChild(r);
-      }
-      return box;
+      panel.appendChild(sec2);
+
+      // Footer
+      const foot = el('div', 'exp-ovp-foot');
+      const n = expOvCount(ov);
+      const reset = el('button', 'exp-link', n ? 'Reset all ' + n + ' to global' : 'Nothing changed: uses the global view');
+      reset.type = 'button'; reset.disabled = !n;
+      reset.addEventListener('click', () => save({}));
+      foot.appendChild(reset);
+      const done = el('button', 'exp-btn exp-ovp-done', 'Done');
+      done.type = 'button'; done.addEventListener('click', expOvClosePanel);
+      foot.appendChild(done);
+      panel.appendChild(foot);
+      panel.scrollTop = keepScroll;
     }
 
     // ── Tab rules (draw.io and HTML, all tabs in one file) ──
@@ -10265,23 +10472,14 @@
           b.addEventListener('click', fn);
           tools.appendChild(b);
         };
-        const ovId = 'r' + i;
-        const move = d => { const [x] = rules.splice(i, 1); rules.splice(i + d, 0, x); expOvOpen.clear(); expPvIndex = 0; expChanged(); };
+        const move = d => { const [x] = rules.splice(i, 1); rules.splice(i + d, 0, x); expPvIndex = 0; expChanged(); };
         tool('\u2191', 'Move up', i === 0, () => move(-1));
         tool('\u2193', 'Move down', i === rules.length - 1, () => move(1));
-        tool('\u00d7', 'Remove this rule', rules.length === 1, () => { rules.splice(i, 1); expOvOpen.clear(); expPvIndex = 0; expChanged(); });
-        row.appendChild(expOvButton(ovId, r.ov, expBuildTabRules));
+        tool('\u00d7', 'Remove this rule', rules.length === 1, () => { rules.splice(i, 1); expPvIndex = 0; expChanged(); });
         row.appendChild(tools);
-        if (expOvOpen.has(ovId)) {
-          const lv = []; for (let l = r.f; l <= r.t; l++) lv.push(l);
-          const ed = expOvEditor(r.ov, lv, ov => { if (expOvEmpty(ov)) delete rules[i].ov; else rules[i].ov = ov; expChanged(); });
-          if (expEff(r.ov).swim) {
-            const h = document.createElement('div'); h.className = 'exp-ov-hint';
-            h.textContent = 'Swimlanes only apply to a tab for one process that shows just the level below it (e.g. Each L2, L2\u2013L3). Other tabs stay standard.';
-            ed.insertBefore(h, ed.querySelector('.exp-ov-hint'));
-          }
-          row.appendChild(ed);
-        }
+        const vrow = document.createElement('div'); vrow.className = 'exp-tab-view';
+        vrow.appendChild(expOvChip(r.ov, { kind: 'rule', i }, false));
+        row.appendChild(vrow);
         box.appendChild(row);
       });
       // Saved sets
@@ -10458,6 +10656,8 @@
       expSyncControls();
       expApplyVisibility();
       expBuildFilesBox();
+      expSyncOvNote();
+      if (expOvEdit) expBuildOvPanel();
       expSchedulePreview();
     }
     function expChanged() { expSaveSettings(); expRefresh(); }
@@ -10488,6 +10688,8 @@
     }
     function closeExportModal() {
       expSetPreviewExpanded(false);
+      expOvEdit = null; exportModal.classList.remove('ov-editing');
+      $('expOvPanel').hidden = true; $('expOvPanel').innerHTML = '';
       exportModal.classList.add('hidden');
       clearTimeout(expPreviewTimer);
       $('expPreview').innerHTML = '';
@@ -10549,6 +10751,7 @@
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || exportModal.classList.contains('hidden')) return;
       if (exportModal.classList.contains('pv-expanded')) expSetPreviewExpanded(false);
+      else if (expOvEdit) expOvClosePanel();
       else closeExportModal();
     });
 
