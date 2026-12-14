@@ -1484,9 +1484,10 @@
       background: rgba(234,179,8,.10); border: 1px solid rgba(234,179,8,.45); color: var(--txt3); }
     .imp-flow-warn ul { margin: .25rem 0 0 1rem; padding: 0; }
     .imp-flow-warn li { margin: .1rem 0; }
-    .imp-preview-scroll { overflow-x: auto; border: 1px solid var(--bdr-s); border-radius: 6px; }
+    .imp-preview-scroll { overflow: auto; max-height: 55vh; border: 1px solid var(--bdr-s); border-radius: 6px; }
     .imp-preview-table { width: 100%; border-collapse: collapse; font-size: .72rem; white-space: nowrap; }
     .imp-preview-table th {
+      position: sticky; top: 0; z-index: 1;
       background: var(--surf2); color: var(--txt4); font-weight: 600;
       text-transform: uppercase; letter-spacing: .04em;
       padding: .4rem .7rem; text-align: left; border-bottom: 1px solid var(--bdr-s);
@@ -1498,6 +1499,7 @@
     .imp-preview-table tr:last-child td { border-bottom: none; }
     .imp-preview-table tr:nth-child(even) td { background: var(--surf2); }
     .imp-preview-table td.l-col { color: var(--acc-t); }
+    .imp-preview-table td.rownum, .imp-preview-table th.rownum { color: var(--txt5); text-align: right; }
     .imp-preview-more {
       font-size: .7rem; color: var(--txt5); text-align: center;
       padding: .4rem; background: var(--surf2); border-top: 1px solid var(--bdr-xs);
@@ -12204,7 +12206,6 @@
     (function () {
       const PREVIEW_COLS = ['L1','L2','L3','L4','L5'];
       const L_COLS       = new Set(['L0','L1','L2','L3','L4','L5']);
-      const PREVIEW_ROWS = 5;
 
       let impParsedRows = null;
 
@@ -12277,7 +12278,8 @@
           if (fields.length === 1 && fields[0] === '') continue;
 
           if (!headers) {
-            headers = fields;
+            // L1_desc / l2_DESC / L3_Code etc. are read as L1_Desc / L2_Desc / L3_code
+            headers = fields.map(h => { const m = /^\s*L(\d)[_ ](desc|description|code)\s*$/i.exec(h); return m ? 'L' + m[1] + (m[2].toLowerCase() === 'code' ? '_code' : '_Desc') : h; });
           } else {
             const obj = {};
             headers.forEach((h, i) => { obj[h] = i < fields.length ? fields[i] : ''; });
@@ -12374,7 +12376,9 @@
       // ── END REFRESH CALENDAR ────────────────────────────────────────────
 
       function impShowPreview(rows) {
-        const available = PREVIEW_COLS.filter(c => rows.some(r => r[c] !== ''));
+        // All columns that hold data, in file order (L-columns first when the file has them)
+        const allCols = Object.keys(rows[0] || {}).filter(c => c && rows.some(r => r[c] != null && String(r[c]).trim() !== ''));
+        const available = PREVIEW_COLS.filter(c => allCols.includes(c)).concat(allCols.filter(c => !PREVIEW_COLS.includes(c)));
         const l1Count = new Set(rows.map(r => r.L1).filter(Boolean)).size;
         let flowNote = '';
         try {
@@ -12394,28 +12398,23 @@
           '<strong>' + rows.length + '</strong> rows · ' +
           '<strong>' + l1Count + '</strong> L1 processes' + flowNote;
 
-        let thead = '<thead><tr>';
+        let thead = '<thead><tr><th class="rownum">#</th>';
         available.forEach(c => { thead += '<th>' + impEsc(c) + '</th>'; });
         thead += '</tr></thead>';
         let tbody = '<tbody>';
-        rows.slice(0, PREVIEW_ROWS).forEach(row => {
-          tbody += '<tr>';
+        rows.forEach((row, ri) => {
+          tbody += '<tr><td class="rownum">' + (ri + 1) + '</td>';
           available.forEach(c => {
             const val = row[c] != null ? String(row[c]) : '';
             tbody += '<td class="' + (L_COLS.has(c) ? 'l-col' : '') + '" title="' + impEsc(val) + '">' +
-              impEsc(val.length > 28 ? val.slice(0, 26) + '…' : val) + '</td>';
+              impEsc(val.length > 40 ? val.slice(0, 38) + '…' : val) + '</td>';
           });
           tbody += '</tr>';
         });
         tbody += '</tbody>';
         impPreviewTable.innerHTML = thead + tbody;
 
-        if (rows.length > PREVIEW_ROWS) {
-          impPreviewMore.textContent = '+ ' + (rows.length - PREVIEW_ROWS) + ' more rows not shown';
-          impPreviewMore.classList.remove('hidden');
-        } else {
-          impPreviewMore.classList.add('hidden');
-        }
+        impPreviewMore.classList.add('hidden'); // every row is shown, scroll the table
         impBtnLabel.textContent = 'Import ' + rows.length + ' rows →';
         impBtnImport.disabled = false;
         impSectionPreview.classList.add('visible');
