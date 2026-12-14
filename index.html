@@ -12278,7 +12278,8 @@
           if (fields.length === 1 && fields[0] === '') continue;
 
           if (!headers) {
-            headers = fields;
+            // L1_desc / l2_DESC / L3_Code etc. are read as L1_Desc / L2_Desc / L3_code
+            headers = fields.map(h => { const m = /^\s*L(\d)[_ ](desc|description|code)\s*$/i.exec(h); return m ? 'L' + m[1] + (m[2].toLowerCase() === 'code' ? '_code' : '_Desc') : h; });
           } else {
             const obj = {};
             headers.forEach((h, i) => { obj[h] = i < fields.length ? fields[i] : ''; });
