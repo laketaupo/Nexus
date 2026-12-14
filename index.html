@@ -1252,20 +1252,16 @@
     .exp-tab-rule .exp-tab-tools button:disabled { opacity: .3; cursor: default; }
     .exp-tab-rule .exp-tab-view { flex: 1 0 100%; padding-left: 1.5rem; }
     .exp-ov-chip { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-width: 0; cursor: pointer;
-      background: none; border: 1px dashed var(--bdr-s); color: var(--txt4); font-size: .74rem; padding: .14rem .55rem; border-radius: 999px; }
+      background: var(--bg); border: 1px solid var(--acc); color: var(--acc-t); font-size: .78rem; padding: .22rem .7rem; border-radius: 999px; }
     .exp-ov-chip .exp-ov-chip-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .exp-ov-chip .exp-ov-chip-edit { color: var(--acc); flex: none; }
-    .exp-ov-chip:hover { border-color: var(--acc); color: var(--txt2); }
+    .exp-ov-chip:hover { background: var(--acc-10); }
     .exp-ov-chip:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
     .exp-ov-chip.custom { border-style: solid; border-color: var(--acc); background: var(--acc-10); color: var(--acc-t); font-weight: 600; }
     .exp-ov-chip.custom::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); flex: none; }
     .exp-ov-chip.custom .exp-ov-chip-edit { font-weight: 400; }
     .exp-ov-chip.compact { margin-left: auto; flex: 0 1 auto; max-width: 58%; }
-    .exp-ov-chip.compact:not(.custom) .exp-ov-chip-edit { display: none; }
-    .exp-proc-item.has-ov .exp-ov-chip.compact:not(.custom) { opacity: .75; }
-    .exp-proc-item.has-ov:hover .exp-ov-chip.compact:not(.custom) { opacity: 1; }
-    .exp-proc-item.has-ov:hover .exp-ov-chip.compact:not(.custom) .exp-ov-chip-edit { display: inline; }
-    /* The own-view panel takes the place of the settings column */
+        /* The own-view panel takes the place of the settings column */
     #exportModal.ov-editing .exp-main > .exp-body { display: none; }
     #exportModal.pv-expanded .exp-ovpanel { display: none !important; }
     .exp-ovpanel { display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; min-height: 0; margin: 0 -.4rem; padding: 0 .4rem .4rem; }
@@ -10235,13 +10231,13 @@
       const txt = document.createElement('span'); txt.className = 'exp-ov-chip-txt';
       if (sum.length) {
         const shown = sum.slice(0, compact ? 2 : 3).join(' · ') + (sum.length > (compact ? 2 : 3) ? ' · +' + (sum.length - (compact ? 2 : 3)) : '');
-        txt.textContent = (compact ? '' : 'Own view: ') + shown;
+        txt.textContent = '\u2699 ' + (compact ? '' : 'Own layout: ') + shown;
         b.title = 'Own view: ' + sum.join(', ') + '. Everything else follows the global View settings. Click to change.';
       } else {
-        txt.textContent = compact ? 'Global view' : 'Same view as global';
+        txt.textContent = compact ? '\u2699 Own layout' : '\u2699 Own layout for this tab \u00b7 now: same as global';
         b.title = 'Uses the global View settings. Click to give this one its own flow, layout, codes or level settings.';
       }
-      const ed = document.createElement('span'); ed.className = 'exp-ov-chip-edit'; ed.textContent = sum.length ? 'Edit' : 'Change';
+      const ed = document.createElement('span'); ed.className = 'exp-ov-chip-edit'; ed.textContent = sum.length ? 'Edit' : (compact ? '' : 'Change');
       b.appendChild(txt); b.appendChild(ed);
       b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); expOvOpenPanel(target); });
       return b;
@@ -10561,7 +10557,7 @@
       if (tabs) expBuildTabRules();
       const files = expSpecCount();
       $('expFilesHint').textContent = tabs
-        ? files + ' tab' + (files === 1 ? '' : 's') + ' in one ' + (expFmt() === 'html' ? 'HTML' : '.drawio') + ' file, in the order of the rules below. Only ticked processes get tabs.'
+        ? files + ' tab' + (files === 1 ? '' : 's') + ' in one ' + (expFmt() === 'html' ? 'HTML' : '.drawio') + ' file, in the order of the rules below. Only ticked processes get tabs. Use \u2699 Own layout under a rule to give it its own layout.'
         : swim
         ? 'Swimlanes always give one file per process' + (files ? ' (' + files + ' files).' : '.')
         : expFilesMode() === 'parent' && expStart() > 1
