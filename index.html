@@ -1478,13 +1478,19 @@
     }
     .imp-btn-continue:hover { filter: brightness(1.1); }
     .imp-btn-continue:disabled { opacity: .5; cursor: not-allowed; }
+    .imp-card.imp-wide { max-width: min(1500px, 96vw); }
+    .imp-card.imp-wide .imp-preview-scroll { max-height: 68vh; }
+    .imp-section-title-row { display: flex; align-items: center; justify-content: space-between; }
+    .imp-enlarge { background: none; border: 1px solid var(--bdr-s); color: var(--txt3); border-radius: 6px;
+      font-size: .72rem; padding: .2rem .6rem; cursor: pointer; }
+    .imp-enlarge:hover { color: var(--txt); background: var(--bdr-xs); }
     .imp-preview-meta { font-size: .75rem; color: var(--txt4); margin-bottom: .6rem; }
     .imp-preview-meta strong { color: var(--txt3); }
     .imp-flow-warn { margin-top: .5rem; padding: .45rem .65rem; border-radius: 6px;
       background: rgba(234,179,8,.10); border: 1px solid rgba(234,179,8,.45); color: var(--txt3); }
     .imp-flow-warn ul { margin: .25rem 0 0 1rem; padding: 0; }
     .imp-flow-warn li { margin: .1rem 0; }
-    .imp-preview-scroll { overflow: auto; max-height: 55vh; border: 1px solid var(--bdr-s); border-radius: 6px; }
+    .imp-preview-scroll { overflow: auto; max-height: 11.5rem; border: 1px solid var(--bdr-s); border-radius: 6px; }
     .imp-preview-table { width: 100%; border-collapse: collapse; font-size: .72rem; white-space: nowrap; }
     .imp-preview-table th {
       position: sticky; top: 0; z-index: 1;
@@ -3174,7 +3180,7 @@
         <span id="impStatusText"></span>
       </div>
       <div class="imp-section" id="impSectionPreview">
-        <div class="imp-section-title">Preview</div>
+        <div class="imp-section-title-row"><div class="imp-section-title">Preview</div><button type="button" class="imp-enlarge" id="impEnlarge">⤢ Enlarge</button></div>
         <div class="imp-preview-meta" id="impPreviewMeta"></div>
         <div class="imp-preview-scroll">
           <table class="imp-preview-table" id="impPreviewTable"></table>
@@ -12445,6 +12451,14 @@
           loadAndRender();
         }, 400);
       });
+
+      (function () {
+        const b = document.getElementById('impEnlarge'), card = b && b.closest('.imp-card');
+        if (b && card) b.addEventListener('click', () => {
+          const on = card.classList.toggle('imp-wide');
+          b.textContent = on ? '⤡ Shrink' : '⤢ Enlarge';
+        });
+      })();
 
       function impEsc(s) {
         return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
